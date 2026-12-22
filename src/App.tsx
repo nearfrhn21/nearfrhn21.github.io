@@ -7,18 +7,29 @@ import { InfoPage } from './pages/InfoPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { TasklyCaseStudyPage } from './pages/TasklyCaseStudyPage';
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function stripBase(pathname: string): string {
+  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
+    const rest = pathname.slice(BASE_PATH.length);
+    return rest || '/';
+  }
+  return pathname;
+}
+
 function routeFromPath(pathname: string): PageRoute {
-  if (pathname.startsWith('/works/taskly')) return 'taskly';
-  if (pathname.startsWith('/info')) return 'info';
-  if (pathname.startsWith('/articles')) return 'articles';
+  const clean = stripBase(pathname);
+  if (clean.startsWith('/works/taskly')) return 'taskly';
+  if (clean.startsWith('/info')) return 'info';
+  if (clean.startsWith('/articles')) return 'articles';
   return 'works';
 }
 
 function pathFromRoute(route: PageRoute): string {
-  if (route === 'taskly') return '/works/taskly';
-  if (route === 'info') return '/info';
-  if (route === 'articles') return '/articles';
-  return '/';
+  if (route === 'taskly') return `${BASE_PATH}/works/taskly`;
+  if (route === 'info') return `${BASE_PATH}/info`;
+  if (route === 'articles') return `${BASE_PATH}/articles`;
+  return `${BASE_PATH}/`;
 }
 
 const DOCUMENT_TITLES: Record<PageRoute, string> = {
