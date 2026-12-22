@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Info / About Page
+   ========================================================================== */
+
+.info-page {
+  padding-block-start: 212px;
+  padding-block-end: 88px;
+}
+
+.info-bio {
+  margin-inline-start: calc(20% + 18px);
+  margin-inline-end: 32px;
+  max-inline-size: 639px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-bio p {
+  margin: 0;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* 3-column × 2-row Photo Bento Grid */
+.info-gallery {
+  margin-block-start: 88px;
+  margin-inline: calc(20% + 18px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 262px;
+  gap: 20px;
+}
+
+.gallery-cell {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.gallery-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 180ms ease;
+}
+
+.gallery-cell:hover::after {
+  opacity: 1;
+}
+
+.info-tooltip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  padding-inline: 10px;
+  padding-block: 6px;
+  border-radius: 8px;
+  background: #1b1c20;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-geist);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+  animation: info-tooltip-in 120ms ease-out;
+}
+
+@keyframes info-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .info-tooltip {
+    display: none;
+  }
+}
+
+.gallery-cell--tall {
+  grid-row: span 2;
+}
+
+.gallery-cell--tinted {
+  background: #e7ecf4;
+}
+
+.gallery-cell--dark {
+  background: #151618;
+}
+
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.gallery-selfie-frame {
+  position: absolute;
+  inset-inline: 0.13%;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.gallery-img-selfie-crop {
+  position: absolute;
+  inline-size: 126.38%;
+  block-size: 168.5%;
+  inset-inline-start: -0.04%;
+  inset-block-start: -32.33%;
+  max-inline-size: none;
+}
+
+.gallery-call-frame {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 2484 / 1796;
+  block-size: calc(100% - 4px);
+}
+
+/* ==========================================================================
+   Responsive Improvisation
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .info-page {
+    padding-block-start: 148px;
+  }
+
+  .info-bio {
+    margin-inline: auto;
+    padding-inline: calc(var(--ruler-size) + 24px);
+    max-inline-size: calc(639px + var(--ruler-size) + 48px);
+  }
+
+  .info-gallery {
+    margin-block-start: 56px;
+    margin-inline: auto;
+    padding-inline: calc(var(--ruler-size) + 24px);
+    max-inline-size: calc(828px + var(--ruler-size) + 48px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .info-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 210px;
+    gap: 12px;
+  }
+
+  .gallery-cell--tall {
+    order: 5;
+    grid-column: span 2;
+    grid-row: span 1;
+    block-size: auto;
+    aspect-ratio: 262 / 440;
+  }
+}
+
+@media (max-width: 639px) {
+  .info-page {
+    padding-block-start: 100px;
+    padding-block-end: 56px;
+  }
+
+  .info-bio {
+    padding-inline: 16px;
+    gap: 18px;
+  }
+
+  .info-gallery {
+    margin-block-start: 36px;
+    padding-inline: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 10px;
+  }
+
+  .gallery-cell {
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery-cell--tall {
+    order: 5;
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 262 / 440;
+  }
+}
