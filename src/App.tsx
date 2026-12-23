@@ -9,7 +9,6 @@ import { TasklyCaseStudyPage } from './pages/TasklyCaseStudyPage';
 import {
   AlterraBillsCaseStudy,
   TrenCaseStudy,
-  RahasiaGadisCaseStudy,
   TelkomselCaseStudy,
 } from './pages/CaseStudyPages';
 
@@ -28,7 +27,6 @@ function routeFromPath(pathname: string): PageRoute {
   if (clean.startsWith('/works/taskly')) return 'taskly';
   if (clean.startsWith('/works/alterra-bills')) return 'alterra-bills';
   if (clean.startsWith('/works/tren')) return 'tren';
-  if (clean.startsWith('/works/rahasia-gadis')) return 'rahasia-gadis';
   if (clean.startsWith('/works/telkomsel')) return 'telkomsel';
   if (clean.startsWith('/info')) return 'info';
   if (clean.startsWith('/articles')) return 'articles';
@@ -39,7 +37,6 @@ function pathFromRoute(route: PageRoute): string {
   if (route === 'taskly') return `${BASE_PATH}/works/taskly`;
   if (route === 'alterra-bills') return `${BASE_PATH}/works/alterra-bills`;
   if (route === 'tren') return `${BASE_PATH}/works/tren`;
-  if (route === 'rahasia-gadis') return `${BASE_PATH}/works/rahasia-gadis`;
   if (route === 'telkomsel') return `${BASE_PATH}/works/telkomsel-omnichannel`;
   if (route === 'info') return `${BASE_PATH}/info`;
   if (route === 'articles') return `${BASE_PATH}/articles`;
@@ -53,7 +50,6 @@ const DOCUMENT_TITLES: Record<PageRoute, string> = {
   taskly: 'Taskly: Your Mac’s everyday carry — Nugi Farhan',
   'alterra-bills': 'Alterra Bills Website — Nugi Farhan',
   tren: 'Tren: Stock Trading — Nugi Farhan',
-  'rahasia-gadis': 'Rahasia Gadis — Nugi Farhan',
   telkomsel: 'Telkomsel Omnichannel — Nugi Farhan',
 };
 
@@ -152,7 +148,6 @@ export function App() {
     isTaskly ||
     page === 'alterra-bills' ||
     page === 'tren' ||
-    page === 'rahasia-gadis' ||
     page === 'telkomsel';
 
   return (
@@ -187,15 +182,6 @@ export function App() {
           />
         </div>
       )}
-      {page === 'rahasia-gadis' && (
-        <div className="case-hero-banner case-hero-banner--rahasia">
-          <img
-            src="/assets/cases/rahasia/hero.jpg"
-            alt="Rahasia Gadis community web platform showcase"
-            fetchPriority="high"
-          />
-        </div>
-      )}
       {page === 'telkomsel' && (
         <div className="case-hero-banner case-hero-banner--telkomsel">
           <img
@@ -212,7 +198,6 @@ export function App() {
             onOpenTaskly={() => handleNavigate('taskly')}
             onOpenAlterra={() => handleNavigate('alterra-bills')}
             onOpenTren={() => handleNavigate('tren')}
-            onOpenRahasia={() => handleNavigate('rahasia-gadis')}
             onOpenTelkomsel={() => handleNavigate('telkomsel')}
           />
         )}
@@ -221,7 +206,6 @@ export function App() {
         {page === 'taskly' && <TasklyCaseStudyPage />}
         {page === 'alterra-bills' && <AlterraBillsCaseStudy />}
         {page === 'tren' && <TrenCaseStudy />}
-        {page === 'rahasia-gadis' && <RahasiaGadisCaseStudy />}
         {page === 'telkomsel' && <TelkomselCaseStudy />}
       </main>
     </>

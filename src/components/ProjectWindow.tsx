@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import '../styles/project-window.css';
 
-export type ProjectWindowId = 'apdf' | 'baliverse';
+export type ProjectWindowId = 'apdf' | 'baliverse' | 'rahasia';
 export type WindowMode = 'normal' | 'maximized' | 'minimized';
 
 interface ProjectWindowProps {
@@ -23,6 +23,11 @@ const WINDOW_META: Record<ProjectWindowId, { name: string; title: string; thumb:
     name: 'Baliverse NFT',
     title: 'Baliverse NFT — Web & Visual Design',
     thumb: '/assets/work-baliverse.png',
+  },
+  rahasia: {
+    name: 'Rahasia Gadis',
+    title: 'Rahasia Gadis — Community Web & Landing Page',
+    thumb: '/assets/work-laptop-community.png',
   },
 };
 
@@ -420,6 +425,107 @@ function BaliverseShowcase() {
   );
 }
 
+function RahasiaGadisShowcase() {
+  return (
+    <div className="pw-deck pw-deck--rahasia">
+      {/* Slide 1: Hero */}
+      <section className="pw-slide pw-slide--img">
+        <img
+          src="/assets/cases/rahasia/hero.jpg"
+          alt="Rahasia Gadis community web platform on MacBook"
+          decoding="async"
+        />
+      </section>
+
+      {/* Slide 2: Story & Meta */}
+      <section className="pw-slide pw-rg-intro" aria-label="Rahasia Gadis overview">
+        <div className="pw-rg-meta">
+          <span>UI Designer</span>
+          <span>2022</span>
+          <span>1 Year</span>
+          <span>United Creative</span>
+        </div>
+        <h2 className="pw-rg-title">Designing a safe, personal space for women</h2>
+        <p className="pw-rg-copy">
+          When I first heard “Rahasia Gadis,” my immediate thought was, “Great, now I’m designing
+          secrets.” Turns out, it wasn’t about secrets at all—it was about crafting a warm,
+          welcoming platform for women aged 18–32 by immersing in their social community, tone, and
+          emotional resonance.
+        </p>
+      </section>
+
+      {/* Slide 3: Events */}
+      <section className="pw-slide pw-rg-media">
+        <img
+          src="/assets/cases/rahasia/events.jpg"
+          alt="Rahasia Gadis community events page"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      {/* Slide 4: Two-Phase Scope */}
+      <section className="pw-slide pw-rg-scope" aria-label="Project scope">
+        <div className="pw-rg-scope-grid">
+          <div className="pw-rg-scope-card">
+            <span className="pw-rg-phase">Phase 01</span>
+            <h3>Core Community Website</h3>
+            <p>
+              Designed a private sharing platform—anchored by the Confession Room—alongside
+              sitemaps, wireframes, and a friendly visual language.
+            </p>
+          </div>
+          <div className="pw-rg-scope-card">
+            <span className="pw-rg-phase">Phase 02</span>
+            <h3>Supporting Landing Page</h3>
+            <p>
+              Built campaign landing pages to funnel Rahasia Gadis’s massive social media audience
+              into the main platform, then circled back to refine the core site.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Slide 5: Confession Room */}
+      <section className="pw-slide pw-rg-media">
+        <img
+          src="/assets/cases/rahasia/confession.jpg"
+          alt="Rahasia Gadis Confession Room interface"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      {/* Slide 6: The Girl Fest */}
+      <section className="pw-slide pw-rg-media">
+        <img
+          src="/assets/cases/rahasia/tgf.jpg"
+          alt="The Girl Fest event showcase page"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      {/* Slide 7: Reflection & CTA */}
+      <section className="pw-slide pw-rg-outro">
+        <p>
+          Designing outside my own daily perspective taught me the value of observation and
+          flexibility—good UI isn’t about projecting personal style, it’s about making the audience
+          feel understood.
+        </p>
+        <a
+          href="https://rahasiagadis.com/about-us"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pw-rg-link"
+        >
+          Visit rahasiagadis.com ↗
+        </a>
+      </section>
+    </div>
+  );
+}
+
 export function ProjectWindow({
   projectId,
   mode,
@@ -527,7 +633,9 @@ export function ProjectWindow({
         </header>
 
         <div className="pw-body">
-          {projectId === 'apdf' ? <ApdfShowcase /> : <BaliverseShowcase />}
+          {projectId === 'apdf' && <ApdfShowcase />}
+          {projectId === 'baliverse' && <BaliverseShowcase />}
+          {projectId === 'rahasia' && <RahasiaGadisShowcase />}
         </div>
       </div>
     </div>

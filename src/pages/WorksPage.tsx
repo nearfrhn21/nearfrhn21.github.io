@@ -42,7 +42,6 @@ interface WorksPageProps {
   onOpenTaskly: () => void;
   onOpenAlterra: () => void;
   onOpenTren: () => void;
-  onOpenRahasia: () => void;
   onOpenTelkomsel: () => void;
 }
 
@@ -50,7 +49,6 @@ export function WorksPage({
   onOpenTaskly,
   onOpenAlterra,
   onOpenTren,
-  onOpenRahasia,
   onOpenTelkomsel,
 }: WorksPageProps) {
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number } | null>(null);
@@ -376,16 +374,12 @@ export function WorksPage({
             className="work-card work-card--laptop work-card--clickable"
             role="button"
             tabIndex={0}
-            aria-label="Open Rahasia Gadis case study"
-            onClick={() => {
-              setTooltip(null);
-              onOpenRahasia();
-            }}
+            aria-label="Open Rahasia Gadis project showcase"
+            onClick={() => handleOpenProjectWindow('rahasia')}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setTooltip(null);
-                onOpenRahasia();
+                handleOpenProjectWindow('rahasia');
               }
             }}
             {...tooltipHandlers('Rahasia Gadis')}

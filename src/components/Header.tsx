@@ -7,7 +7,6 @@ export type PageRoute =
   | 'taskly'
   | 'alterra-bills'
   | 'tren'
-  | 'rahasia-gadis'
   | 'telkomsel';
 
 interface HeaderProps {
@@ -23,7 +22,6 @@ const PAGE_TITLES: Record<PageRoute, string> = {
   taskly: 'Taskly',
   'alterra-bills': 'Alterra Bills',
   tren: 'Tren: Stock Trading',
-  'rahasia-gadis': 'Rahasia Gadis',
   telkomsel: 'Telkomsel Omnichannel',
 };
 
@@ -121,7 +119,6 @@ export function Header({ currentPage, onNavigate, stickyBelowHero = false }: Hea
     currentPage === 'taskly' ||
     currentPage === 'alterra-bills' ||
     currentPage === 'tren' ||
-    currentPage === 'rahasia-gadis' ||
     currentPage === 'telkomsel';
 
   return (
