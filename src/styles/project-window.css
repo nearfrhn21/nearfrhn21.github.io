@@ -234,8 +234,9 @@
 
 .pw-apdf-split img {
   inline-size: 100%;
-  block-size: 100%;
+  aspect-ratio: 508 / 499;
   object-fit: cover;
+  object-position: center;
 }
 
 .pw-apdf-palette {
@@ -282,8 +283,10 @@
 .pw-apdf-sketch-col img {
   inline-size: 100%;
   max-inline-size: 290px;
+  block-size: auto;
   margin-inline: auto;
   border-radius: 10px;
+  object-fit: cover;
 }
 
 .pw-apdf-arrow {
@@ -517,7 +520,8 @@
 
 .pw-apdf-mac-screen img {
   inline-size: 100%;
-  block-size: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   border-radius: 6px;
 }
 
@@ -800,6 +804,14 @@
   .pw-window {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .pw-light--max {
+    display: none;
+  }
+
+  .pw-titlebar-spacer {
+    inline-size: 44px;
   }
 
   .pw-dock-pill {
