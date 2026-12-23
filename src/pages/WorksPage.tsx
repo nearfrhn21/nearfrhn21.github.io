@@ -1,4 +1,9 @@
 import { useState } from 'react';
+import {
+  ProjectWindow,
+  type ProjectWindowId,
+  type WindowMode,
+} from '../components/ProjectWindow';
 import '../styles/works.css';
 
 const WORKFLOW_STEPS = [
@@ -39,6 +44,14 @@ interface WorksPageProps {
 
 export function WorksPage({ onOpenTaskly }: WorksPageProps) {
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number } | null>(null);
+  const [openWindow, setOpenWindow] = useState<ProjectWindowId | null>(null);
+  const [windowMode, setWindowMode] = useState<WindowMode>('normal');
+
+  const handleOpenProjectWindow = (id: ProjectWindowId) => {
+    setTooltip(null);
+    setOpenWindow(id);
+    setWindowMode('normal');
+  };
 
   const tooltipHandlers = (label: string) => ({
     onPointerEnter: (e: React.PointerEvent<HTMLElement>) => {
@@ -324,7 +337,20 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
           </article>
 
           {/* Card 2: aPDF Icon */}
-          <article className="work-card work-card--apdf" {...tooltipHandlers('aPDF')}>
+          <article
+            className="work-card work-card--apdf work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open aPDF project showcase"
+            onClick={() => handleOpenProjectWindow('apdf')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleOpenProjectWindow('apdf');
+              }
+            }}
+            {...tooltipHandlers('aPDF')}
+          >
             <div className="apdf-icon-wrap">
               <img
                 src="/assets/work-apdf-icon.png"
@@ -355,7 +381,20 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
           </article>
 
           {/* Card 5: Baliverse */}
-          <article className="work-card work-card--media" {...tooltipHandlers('Baliverse NFT')}>
+          <article
+            className="work-card work-card--media work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Baliverse NFT project showcase"
+            onClick={() => handleOpenProjectWindow('baliverse')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleOpenProjectWindow('baliverse');
+              }
+            }}
+            {...tooltipHandlers('Baliverse NFT')}
+          >
             <img
               src="/assets/work-baliverse.png"
               alt="Baliverse NFT generative avatars website"
@@ -398,6 +437,22 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
         >
           {tooltip.label}
         </div>
+      )}
+
+      {openWindow && (
+        <ProjectWindow
+          projectId={openWindow}
+          mode={windowMode}
+          onClose={() => {
+            setOpenWindow(null);
+            setWindowMode('normal');
+          }}
+          onMinimize={() => setWindowMode('minimized')}
+          onToggleMaximize={() =>
+            setWindowMode((prev) => (prev === 'maximized' ? 'normal' : 'maximized'))
+          }
+          onRestore={() => setWindowMode('normal')}
+        />
       )}
     </div>
   );
