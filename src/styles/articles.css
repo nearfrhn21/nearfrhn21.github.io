@@ -8,9 +8,10 @@
 }
 
 .articles-container {
-  margin-inline-start: calc(20% + 18px);
-  margin-inline-end: 32px;
-  max-inline-size: 828px;
+  margin-inline: auto;
+  padding-inline-start: calc(var(--ruler-size) + 24px);
+  padding-inline-end: 24px;
+  max-inline-size: calc(828px + var(--ruler-size) + 48px);
   display: flex;
   flex-direction: column;
   gap: 44px;
