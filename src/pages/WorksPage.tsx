@@ -43,6 +43,7 @@ interface WorksPageProps {
   onOpenAlterra: () => void;
   onOpenTren: () => void;
   onOpenRahasia: () => void;
+  onOpenTelkomsel: () => void;
 }
 
 export function WorksPage({
@@ -50,6 +51,7 @@ export function WorksPage({
   onOpenAlterra,
   onOpenTren,
   onOpenRahasia,
+  onOpenTelkomsel,
 }: WorksPageProps) {
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number } | null>(null);
   const [openWindow, setOpenWindow] = useState<ProjectWindowId | null>(null);
@@ -498,14 +500,43 @@ export function WorksPage({
           </article>
 
           {/* Card 7: Sepulsa / Telkomsel Mobile App */}
-          <article className="work-card work-card--media" {...tooltipHandlers('Telkomsel Omnichannel')}>
+          <article
+            className="work-card work-card--media work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Telkomsel Omnichannel case study"
+            onClick={() => {
+              setTooltip(null);
+              onOpenTelkomsel();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setTooltip(null);
+                onOpenTelkomsel();
+              }
+            }}
+            {...tooltipHandlers('Telkomsel Omnichannel')}
+          >
             <img
               src="/assets/work-sepulsa-app.png"
               alt="Telkomsel Omnichannel mobile web case study"
               className="work-card-img"
               loading="lazy"
             />
-            <span className="case-study-badge">Case Study</span>
+            <a
+              href="/works/telkomsel-omnichannel"
+              className="case-study-badge"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setTooltip(null);
+                onOpenTelkomsel();
+              }}
+            >
+              Case Study
+            </a>
           </article>
         </section>
       </div>

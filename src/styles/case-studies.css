@@ -22,6 +22,10 @@
   background: #f6e8ec;
 }
 
+.case-hero-banner--telkomsel {
+  background: #f5eff0;
+}
+
 .case-hero-banner img {
   display: block;
   inline-size: 100%;

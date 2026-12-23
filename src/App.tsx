@@ -10,6 +10,7 @@ import {
   AlterraBillsCaseStudy,
   TrenCaseStudy,
   RahasiaGadisCaseStudy,
+  TelkomselCaseStudy,
 } from './pages/CaseStudyPages';
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -28,6 +29,7 @@ function routeFromPath(pathname: string): PageRoute {
   if (clean.startsWith('/works/alterra-bills')) return 'alterra-bills';
   if (clean.startsWith('/works/tren')) return 'tren';
   if (clean.startsWith('/works/rahasia-gadis')) return 'rahasia-gadis';
+  if (clean.startsWith('/works/telkomsel')) return 'telkomsel';
   if (clean.startsWith('/info')) return 'info';
   if (clean.startsWith('/articles')) return 'articles';
   return 'works';
@@ -38,6 +40,7 @@ function pathFromRoute(route: PageRoute): string {
   if (route === 'alterra-bills') return `${BASE_PATH}/works/alterra-bills`;
   if (route === 'tren') return `${BASE_PATH}/works/tren`;
   if (route === 'rahasia-gadis') return `${BASE_PATH}/works/rahasia-gadis`;
+  if (route === 'telkomsel') return `${BASE_PATH}/works/telkomsel-omnichannel`;
   if (route === 'info') return `${BASE_PATH}/info`;
   if (route === 'articles') return `${BASE_PATH}/articles`;
   return `${BASE_PATH}/`;
@@ -51,6 +54,7 @@ const DOCUMENT_TITLES: Record<PageRoute, string> = {
   'alterra-bills': 'Alterra Bills Website — Nugi Farhan',
   tren: 'Tren: Stock Trading — Nugi Farhan',
   'rahasia-gadis': 'Rahasia Gadis — Nugi Farhan',
+  telkomsel: 'Telkomsel Omnichannel — Nugi Farhan',
 };
 
 const TASKLY_HERO_SRC = '/assets/taskly-hero-banner.png';
@@ -148,7 +152,8 @@ export function App() {
     isTaskly ||
     page === 'alterra-bills' ||
     page === 'tren' ||
-    page === 'rahasia-gadis';
+    page === 'rahasia-gadis' ||
+    page === 'telkomsel';
 
   return (
     <>
@@ -176,7 +181,7 @@ export function App() {
       {page === 'tren' && (
         <div className="case-hero-banner case-hero-banner--tren">
           <img
-            src="/assets/cases/tren/hero.jpg"
+            src="/assets/cases/tren/hero-figma.jpg"
             alt="Tren stock trading mobile app showcase"
             fetchPriority="high"
           />
@@ -191,6 +196,15 @@ export function App() {
           />
         </div>
       )}
+      {page === 'telkomsel' && (
+        <div className="case-hero-banner case-hero-banner--telkomsel">
+          <img
+            src="/assets/cases/telkomsel/hero.png"
+            alt="Telkomsel Omnichannel campaign on Sepulsa mobile web"
+            fetchPriority="high"
+          />
+        </div>
+      )}
       <Header currentPage={page} onNavigate={handleNavigate} stickyBelowHero={isCaseStudy} />
       <main ref={mainRef} className="page-main" tabIndex={-1}>
         {page === 'works' && (
@@ -199,6 +213,7 @@ export function App() {
             onOpenAlterra={() => handleNavigate('alterra-bills')}
             onOpenTren={() => handleNavigate('tren')}
             onOpenRahasia={() => handleNavigate('rahasia-gadis')}
+            onOpenTelkomsel={() => handleNavigate('telkomsel')}
           />
         )}
         {page === 'info' && <InfoPage />}
@@ -207,6 +222,7 @@ export function App() {
         {page === 'alterra-bills' && <AlterraBillsCaseStudy />}
         {page === 'tren' && <TrenCaseStudy />}
         {page === 'rahasia-gadis' && <RahasiaGadisCaseStudy />}
+        {page === 'telkomsel' && <TelkomselCaseStudy />}
       </main>
     </>
   );
