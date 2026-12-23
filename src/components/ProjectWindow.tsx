@@ -13,16 +13,23 @@ interface ProjectWindowProps {
   onRestore: () => void;
 }
 
-const WINDOW_META: Record<ProjectWindowId, { title: string; thumb: string }> = {
+const WINDOW_META: Record<ProjectWindowId, { name: string; title: string; thumb: string }> = {
   apdf: {
+    name: 'aPDF',
     title: 'aPDF — Brand & Icon Design',
     thumb: '/assets/work-apdf-icon.png',
   },
   baliverse: {
+    name: 'Baliverse NFT',
     title: 'Baliverse NFT — Web & Visual Design',
     thumb: '/assets/work-baliverse.png',
   },
 };
+
+function truncateLabel(label: string, maxChars = 16): string {
+  if (label.length <= maxChars) return label;
+  return `${label.slice(0, maxChars).trimEnd()}…`;
+}
 
 const APDF_PALETTE = [
   { hex: '#0360D9', bg: '#0360d9' },
@@ -443,23 +450,23 @@ export function ProjectWindow({
   }, [isMinimized, onClose]);
 
   if (isMinimized) {
+    const shortName = truncateLabel(meta.name, 16);
     return (
-      <div className="pw-dock-pill" role="region" aria-label={`Minimized window: ${meta.title}`}>
+      <div className="pw-dock-pill" role="region" aria-label={`Minimized window: ${meta.name}`}>
         <button
           type="button"
           className="pw-dock-restore"
           onClick={onRestore}
-          title="Restore window"
+          title={`Restore ${meta.name}`}
         >
           <img src={meta.thumb} alt="" className="pw-dock-thumb" />
-          <span className="pw-dock-title">{meta.title}</span>
-          <span className="pw-dock-badge">Minimized</span>
+          <span className="pw-dock-title">{shortName}</span>
         </button>
         <button
           type="button"
           className="pw-dock-close"
           onClick={onClose}
-          aria-label="Close minimized window"
+          aria-label={`Close ${meta.name}`}
           title="Close"
         >
           ×

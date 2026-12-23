@@ -5,24 +5,28 @@
 .pw-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 28;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding-block: 92px 20px;
+  padding-inline: 32px 8px;
   background: rgba(15, 17, 23, 0.36);
   animation: pw-fade-in 180ms ease-out;
 }
 
 .pw-backdrop--maximized {
-  padding: 12px;
+  align-items: stretch;
+  justify-content: stretch;
+  padding-block: 92px 12px;
+  padding-inline: 32px 8px;
 }
 
 .pw-window {
   display: flex;
   flex-direction: column;
-  inline-size: min(1016px, calc(100vw - 48px));
-  block-size: min(680px, calc(100dvh - 64px));
+  inline-size: min(1016px, 100%);
+  block-size: min(680px, 100%);
   background: #ffffff;
   border-radius: 14px;
   overflow: hidden;
@@ -37,9 +41,9 @@
 }
 
 .pw-window--maximized {
-  inline-size: calc(100vw - 24px);
-  block-size: calc(100dvh - 24px);
-  border-radius: 10px;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 12px;
 }
 
 /* Titlebar (exact 35px white macOS bar) */
@@ -133,21 +137,20 @@
   background: #ffffff;
 }
 
-/* Minimized Floating Dock Pill */
+/* Minimized Floating Dock Pill (bottom-right, aligned with top-right nav) */
 .pw-dock-pill {
   position: fixed;
   inset-block-end: 20px;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  z-index: 80;
+  inset-inline-end: 8px;
+  z-index: 32;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 8px 6px 8px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
   animation: pw-dock-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -178,17 +181,10 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text);
+  max-inline-size: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.pw-dock-badge {
-  font-family: var(--font-geist);
-  font-size: 11px;
-  font-weight: 500;
-  color: #6b7280;
-  background: rgba(27, 28, 32, 0.06);
-  padding: 2px 7px;
-  border-radius: 999px;
 }
 
 .pw-dock-close {
@@ -786,22 +782,29 @@
 @keyframes pw-dock-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 16px) scale(0.95);
+    transform: translateY(14px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @media (max-width: 760px) {
-  .pw-backdrop {
-    padding: 12px;
+  .pw-backdrop,
+  .pw-backdrop--maximized {
+    padding-block: 84px 12px;
+    padding-inline: 12px;
   }
 
   .pw-window {
-    inline-size: calc(100vw - 24px);
-    block-size: calc(100dvh - 32px);
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .pw-dock-pill {
+    inset-block-end: 16px;
+    inset-inline-end: 12px;
   }
 
   .pw-apdf-palette-row,
