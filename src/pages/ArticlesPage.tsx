@@ -19,6 +19,7 @@ const ARTICLES: ArticleItem[] = [
     date: '4 Dec 2026',
     publication: 'PlayStopRewatch',
     image: '/assets/article-your-name.png',
+    href: 'https://playstoprewatch.com/review/review-your-name-remastered-4k-salin/',
   },
   {
     id: 'blue-lock',
@@ -27,6 +28,7 @@ const ARTICLES: ArticleItem[] = [
     date: '17 Nov 2026',
     publication: 'PlayStopRewatch',
     image: '/assets/article-blue-lock.png',
+    href: 'https://playstoprewatch.com/review/review-blue-lock-live-action-salin/',
   },
   {
     id: '5-centimeters-per-second',
