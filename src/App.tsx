@@ -167,8 +167,8 @@ export function App() {
       {page === 'alterra-bills' && (
         <div className="case-hero-banner case-hero-banner--alterra">
           <img
-            src="/assets/cases/alterra/hero.jpg"
-            alt="Alterra Bills website redesign showcase"
+            src="/assets/cases/alterra/hero-laptop.jpg"
+            alt="Alterra Bills redesigned website on a laptop"
             fetchPriority="high"
           />
         </div>

@@ -5,215 +5,267 @@ import '../styles/case-studies.css';
    1. Alterra Bills Website
    ========================================================================== */
 
+const ALTERRA_SWATCHES = [
+  { hex: 'F47522', bg: '#f47522', lightText: true },
+  { hex: '1A345F', bg: '#1a345f', lightText: true },
+  { hex: '496FB6', bg: '#496fb6', lightText: true },
+  { hex: '0B1628', bg: '#0b1628', lightText: true },
+  { hex: '465366', bg: '#465366', lightText: true },
+  { hex: '8A93A3', bg: '#8a93a3', lightText: true },
+  { hex: 'FFFFFF', bg: '#ffffff', lightText: false, bordered: true },
+];
+
 export function AlterraBillsCaseStudy() {
   return (
     <article className="taskly-page">
+      {/* Abills/1: Hero & Intro */}
       <header className="cs-narrow cs-hero-header">
-        <h1 className="cs-title">Alterra Bills: Turning confusing B2B traffic into qualified leads</h1>
+        <img
+          src="/assets/cases/alterra/logo.png"
+          alt="Alterra Bills"
+          className="cs-brand-logo"
+        />
+
+        <h1 className="cs-title">Website Revamp</h1>
 
         <ul className="cs-meta-pills" aria-label="Project metadata">
-          <li className="cs-pill">B2B Web Platform</li>
-          <li className="cs-pill">Product Designer</li>
-          <li className="cs-pill">7 Months</li>
+          <li className="cs-pill">Web Designer</li>
           <li className="cs-pill">2025</li>
-          <li className="cs-pill">Alterra Bills</li>
+          <li className="cs-pill">7 Months</li>
           <li className="cs-pill cs-pill--icon">
             <img src="/assets/tool-figma.svg" alt="" width={16} height={16} />
             <span>Figma</span>
           </li>
+          <li className="cs-pill cs-pill--icon">
+            <img src="/assets/cases/alterra/gemini-cli.svg" alt="" width={16} height={16} />
+            <span>Gemini CLI</span>
+          </li>
         </ul>
 
         <p className="cs-lead">
-          When Alterra Bills’s founder pitched to potential investors, a painful truth surfaced:
-          investors couldn’t figure out what Alterra Bills actually did just by reading the website.
-          For a B2B infrastructure company where the website is often the first touchpoint with
-          partners, billers, and enterprise clients, unclear positioning was quietly costing real
-          business opportunities.
+          Alterra Bills is a Bill Payment aggregator that connects between Provider (Biller) and
+          Front Channel Partners to sell a digital product such as e-Money, Token PLN, Mobile Data,
+          etc.
         </p>
       </header>
 
-      {/* Context & Baseline */}
+      {/* Abills/2: Context & Problem + Before Revamp + Goals */}
       <section className="cs-section" aria-labelledby="alterra-context">
         <div className="cs-narrow">
           <h2 id="alterra-context" className="cs-h2">
-            Testing the Assumption First
+            Context &amp; Problem
           </h2>
 
           <div className="cs-prose">
             <p>
-              Because our internal team knew the billing aggregator business inside out, we couldn’t
-              trust our own reading of the site. Before touching a single component, we ran quick
-              guerrilla comprehension tests with six people who had zero prior knowledge of Alterra
-              Bills—and paired those sessions with an audit of historical lead submission data.
+              When the business owner pitched to investors, Alterra Bills’s potential investors
+              couldn’t understand what Alterra Bills actually does just from reading the website.
+              For a B2B company where the website is often the first touchpoint with potential
+              partners and clients, this was a fundamental failure.
+            </p>
+            <p>
+              Before we start, we needed to test the assumption. We already knew the business
+              inside out—which meant we couldn’t trust our own reading of the pages. We needed to
+              test with people who had zero prior knowledge of Alterra Bills.
             </p>
           </div>
 
-          <div className="cs-metrics-grid" aria-label="Baseline research findings">
+          <div className="cs-metrics-grid cs-metrics-grid--two" aria-label="Baseline research findings">
             <div className="cs-metric-card">
-              <span className="cs-metric-value">0 / 6</span>
+              <span className="cs-metric-value cs-metric-value--accent">0/6</span>
               <span className="cs-metric-label">
-                Guerrilla test participants who could accurately describe what Alterra Bills does
+                Guerrilla test participants to describe the business
               </span>
             </div>
             <div className="cs-metric-card">
-              <span className="cs-metric-value">0%</span>
+              <span className="cs-metric-value cs-metric-value--accent">0%</span>
               <span className="cs-metric-label">
-                Comprehension rate across core product pages prior to the revamp
-              </span>
-            </div>
-            <div className="cs-metric-card">
-              <span className="cs-metric-value">2 wks</span>
-              <span className="cs-metric-label">
-                From research synthesis to stakeholder-approved wireframes in Figma
+                Comprehension rate on core product pages
               </span>
             </div>
           </div>
 
           <div className="cs-prose" style={{ marginBlockStart: '24px' }}>
             <p>
-              Auditing the existing contact form confirmed the same signal. Submissions showed no
-              clear pattern in business types, the form didn’t capture why someone was reaching out,
-              and low-intent visitors were converting at the same rate as real B2B prospects. That
-              baseline became our before/after anchor.
+              Before designing anything, I had one measurable data point from the existing website:{' '}
+              <strong>the submission form data</strong>. This became the before/after comparison
+              anchor.
+            </p>
+            <ul className="cs-bullet-list">
+              <li>No pattern in the types of businesses submitting</li>
+              <li>Form structure didn’t capture why someone was reaching out</li>
+              <li>Unfit visitors converted at the same rate as real prospects</li>
+            </ul>
+          </div>
+
+          <div className="cs-goal-box">
+            <h3 className="cs-goal-heading">Goals</h3>
+            <p className="cs-goal-text">
+              Revamp the platform UI and information architecture to turn confusing, low-intent site
+              traffic into qualified investor leads and protect vital business opportunities.
             </p>
           </div>
         </div>
+
+        <div className="cs-wide">
+          <figure className="cs-figure">
+            <img
+              src="/assets/cases/alterra/before-revamp.jpg"
+              alt="Alterra Bills website before the revamp"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="cs-figcaption">
+              Before Revamp — vague headline and generic illustration failed to explain Alterra Bills’s B2B aggregator model.
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
-      {/* Process & Benchmarking */}
+      {/* Abills/3: Design Process */}
       <section className="cs-section" aria-labelledby="alterra-process">
         <div className="cs-narrow">
           <h2 id="alterra-process" className="cs-h2">
-            Process &amp; Competitive Benchmarking
+            Design Process
           </h2>
-          <div className="cs-prose">
-            <p>
-              The revamp spanned seven months from discovery to production launch. I partnered
-              closely with marketing and product managers during research and messaging, then worked
-              hand-in-hand with frontend engineers through implementation.
-            </p>
-            <p>
-              We benchmarked regional and global B2B payment infrastructure peers to see how they
-              explain complex multi-sided products—separating billers, partners, and enterprise APIs
-              without overwhelming first-time visitors.
-            </p>
-          </div>
         </div>
 
         <div className="cs-wide">
-          <figure className="cs-figure">
-            <img
-              src="/assets/cases/alterra/process.png"
-              alt="Alterra Bills 7-month discovery, design, and engineering process"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption className="cs-figcaption">
-              End-to-end 7-month collaboration across research, marketing, product, and frontend engineering.
-            </figcaption>
-          </figure>
+          <div className="cs-steps-grid cs-steps-grid--four">
+            <div className="cs-step-card">
+              <img
+                src="/assets/cases/alterra/icon-discovery.svg"
+                alt=""
+                aria-hidden="true"
+                className="cs-step-icon"
+              />
+              <h3 className="cs-step-title">Discovery &amp; Research</h3>
+              <p className="cs-step-desc">
+                I started by defining the core problem, then ran guerrilla tests with participants
+                unfamiliar with Alterra Bills to uncover first-impression gaps. I also conducted
+                competitor benchmarking to analyze how similar platforms structured and presented
+                their product information.
+              </p>
+            </div>
+
+            <div className="cs-step-card">
+              <img
+                src="/assets/cases/alterra/icon-design.svg"
+                alt=""
+                aria-hidden="true"
+                className="cs-step-icon"
+              />
+              <h3 className="cs-step-title">Design &amp; Iteration</h3>
+              <p className="cs-step-desc">
+                I rebuilt the navigation into a purposeful structure where each Solutions sub-page
+                follows a consistent sectioning pattern. This took several rounds of iteration to
+                align stakeholder needs across BoD, Business, Marketing, Product, and Tech.
+              </p>
+              <p className="cs-step-note">
+                <strong>Key Decisions:</strong> Brought the FAQ back to the homepage, removed
+                confusing Payment Channel details, and shifted the product narrative to be
+                solution-based.
+              </p>
+            </div>
+
+            <div className="cs-step-card">
+              <img
+                src="/assets/cases/alterra/icon-dev.svg"
+                alt=""
+                aria-hidden="true"
+                className="cs-step-icon"
+              />
+              <h3 className="cs-step-title">Development</h3>
+              <p className="cs-step-desc">
+                During development, I used WordPress Studio to set up the folder structure and local
+                environment, applying my styling knowledge alongside Gemini CLI to accelerate the
+                build. Since I had no prior experience with motion design, I went through several
+                rounds of iteration to get the animations right.
+              </p>
+            </div>
+
+            <div className="cs-step-card">
+              <img
+                src="/assets/cases/alterra/icon-monitor.svg"
+                alt=""
+                aria-hidden="true"
+                className="cs-step-icon"
+              />
+              <h3 className="cs-step-title">Monitoring</h3>
+              <p className="cs-step-desc">
+                After launch, I monitored overall website performance to identify pain points and
+                prioritize opportunities for the next round of improvements.
+              </p>
+            </div>
+          </div>
 
           <figure className="cs-figure">
             <img
-              src="/assets/cases/alterra/benchmark.png"
-              alt="Competitive benchmarking analysis for Alterra Bills"
+              src="/assets/cases/alterra/process-board.jpg"
+              alt="Alterra Bills research, competitive benchmarking, sitemap, and wireframe board"
               loading="lazy"
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              Competitive benchmarking across payment and billing platforms to identify high-clarity B2B patterns.
+              Research board spanning competitive benchmarking, page audit annotations, copy matrix, sitemap, and wireframes.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {/* IA & Wireframes */}
-      <section className="cs-section" aria-labelledby="alterra-ia">
-        <div className="cs-narrow">
-          <h2 id="alterra-ia" className="cs-h2">
-            Information Architecture &amp; Systematized Pages
-          </h2>
-          <div className="cs-prose">
-            <p>
-              We rebuilt the navigation around intent rather than internal org charts. Every
-              Solutions sub-page now follows a predictable narrative rhythm—value proposition,
-              concrete use cases, integration flow, and a structured lead form—cutting cognitive
-              load for visitors while giving the content team a repeatable blueprint.
-            </p>
-          </div>
-        </div>
-
-        <div className="cs-wide">
-          <div className="cs-media-grid">
-            <figure className="cs-media-card">
-              <img
-                src="/assets/cases/alterra/wireframe.png"
-                alt="Alterra Bills Figma wireframes and sitemap structure"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="cs-media-card-body">
-                <h3>Full Wireframe Set</h3>
-                <p>Mapped and approved with stakeholders within two weeks of research synthesis.</p>
-              </div>
-            </figure>
-
-            <figure className="cs-media-card">
-              <img
-                src="/assets/cases/alterra/typography.png"
-                alt="Alterra Bills typography and visual hierarchy system"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="cs-media-card-body">
-                <h3>Typography &amp; Hierarchy</h3>
-                <p>Clear typographic scale built to make dense B2B propositions scannable at a glance.</p>
-              </div>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* Final Design */}
+      {/* Abills/5: Final Design & Design System */}
       <section className="cs-section" aria-labelledby="alterra-design">
         <div className="cs-narrow">
           <h2 id="alterra-design" className="cs-h2">
-            The Revamped Experience
+            Final Design
           </h2>
-          <div className="cs-prose">
-            <p>
-              The final desktop experience pairs crisp product storytelling with focused calls to
-              action, ensuring investors, billers, and distribution partners immediately grasp how
-              Alterra Bills fits into their stack.
-            </p>
+
+          <div className="cs-abills-palette" aria-label="Alterra Bills color palette">
+            {ALTERRA_SWATCHES.map((s) => (
+              <div
+                key={s.hex}
+                className={s.bordered ? 'cs-abills-swatch cs-abills-swatch--bordered' : 'cs-abills-swatch'}
+                style={{
+                  backgroundColor: s.bg,
+                  color: s.lightText ? '#ffffff' : '#1b1c20',
+                }}
+              >
+                <span>{s.hex}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="cs-wide">
-          <figure className="cs-figure">
-            <img
-              src="/assets/cases/alterra/desktop.jpg"
-              alt="Alterra Bills redesigned desktop pages"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption className="cs-figcaption">
-              Redesigned desktop layouts with consistent section cadence across landing and solution pages.
-            </figcaption>
-          </figure>
+          <div className="cs-abills-final-grid">
+            <figure className="cs-figure" style={{ margin: 0 }}>
+              <img
+                src="/assets/cases/alterra/final-screens.jpg"
+                alt="Alterra Bills final homepage and FAQ screens"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="cs-figcaption">
+                Final responsive desktop pages — solution-first hero, partner trust strip, and homepage FAQ.
+              </figcaption>
+            </figure>
 
-          <figure className="cs-figure">
-            <img
-              src="/assets/cases/alterra/live.jpg"
-              alt="Alterra Bills live production website showcase"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
+            <figure className="cs-figure" style={{ margin: 0 }}>
+              <img
+                src="/assets/cases/alterra/typography-testing.png"
+                alt="Alterra Bills typography scale and button hierarchy"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="cs-figcaption">
+                Typography &amp; component scale tested across headings, body text, and CTA buttons.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      {/* Impact */}
+      {/* Abills/6: Impact & Note */}
       <section className="cs-section" aria-labelledby="alterra-impact">
         <div className="cs-narrow">
           <h2 id="alterra-impact" className="cs-h2">
@@ -221,22 +273,40 @@ export function AlterraBillsCaseStudy() {
           </h2>
           <div className="cs-prose">
             <p>
-              The redesign transformed low-intent website visits into a qualified B2B pipeline.
-              Post-launch, Alterra Bills saw a clear shift toward higher-quality direct inquiries,
-              onboarding multiple new partners and billers acquired straight through the revamped
-              platform.
+              Following the revamp, Alterra Bills landed several new partners and billers directly
+              through the website—a pipeline that continues to grow today. Restructuring the site
+              also reduced low-intent traffic, shifting inquiries toward qualified investor leads
+              and protecting valuable business opportunities.
             </p>
           </div>
 
           <a
-            href="https://alterrabills.id"
+            href="https://alterrabills.id/"
             target="_blank"
             rel="noopener noreferrer"
             className="cs-external-cta"
           >
-            <span>Visit alterrabills.id</span>
+            <span>Visit Website</span>
             <span aria-hidden="true">↗</span>
           </a>
+
+          <p className="cs-note-callout">
+            <strong>Note:</strong> Beyond UI design, I created the supporting visual assets in
+            Photoshop, including the business diagram illustrations explaining Alterra Bills’s
+            positioning and directed the company photoshoot for the About Us page. Both remain in
+            use today as part of the brand’s ongoing visual identity.
+          </p>
+        </div>
+
+        <div className="cs-wide">
+          <figure className="cs-figure">
+            <img
+              src="/assets/cases/alterra/impact-laptop.jpg"
+              alt="Alterra Bills revamped website live on laptop"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
     </article>
