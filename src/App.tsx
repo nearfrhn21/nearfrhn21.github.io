@@ -6,6 +6,11 @@ import { WorksPage } from './pages/WorksPage';
 import { InfoPage } from './pages/InfoPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { TasklyCaseStudyPage } from './pages/TasklyCaseStudyPage';
+import {
+  AlterraBillsCaseStudy,
+  TrenCaseStudy,
+  RahasiaGadisCaseStudy,
+} from './pages/CaseStudyPages';
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -20,6 +25,9 @@ function stripBase(pathname: string): string {
 function routeFromPath(pathname: string): PageRoute {
   const clean = stripBase(pathname);
   if (clean.startsWith('/works/taskly')) return 'taskly';
+  if (clean.startsWith('/works/alterra-bills')) return 'alterra-bills';
+  if (clean.startsWith('/works/tren')) return 'tren';
+  if (clean.startsWith('/works/rahasia-gadis')) return 'rahasia-gadis';
   if (clean.startsWith('/info')) return 'info';
   if (clean.startsWith('/articles')) return 'articles';
   return 'works';
@@ -27,6 +35,9 @@ function routeFromPath(pathname: string): PageRoute {
 
 function pathFromRoute(route: PageRoute): string {
   if (route === 'taskly') return `${BASE_PATH}/works/taskly`;
+  if (route === 'alterra-bills') return `${BASE_PATH}/works/alterra-bills`;
+  if (route === 'tren') return `${BASE_PATH}/works/tren`;
+  if (route === 'rahasia-gadis') return `${BASE_PATH}/works/rahasia-gadis`;
   if (route === 'info') return `${BASE_PATH}/info`;
   if (route === 'articles') return `${BASE_PATH}/articles`;
   return `${BASE_PATH}/`;
@@ -37,6 +48,9 @@ const DOCUMENT_TITLES: Record<PageRoute, string> = {
   info: 'Nugi Farhan — Info / About',
   articles: 'Nugi Farhan — Articles',
   taskly: 'Taskly: Your Mac’s everyday carry — Nugi Farhan',
+  'alterra-bills': 'Alterra Bills Website — Nugi Farhan',
+  tren: 'Tren: Stock Trading — Nugi Farhan',
+  'rahasia-gadis': 'Rahasia Gadis — Nugi Farhan',
 };
 
 const TASKLY_HERO_SRC = '/assets/taskly-hero-banner.png';
@@ -130,6 +144,11 @@ export function App() {
   }, [transitionToPage]);
 
   const isTaskly = page === 'taskly';
+  const isCaseStudy =
+    isTaskly ||
+    page === 'alterra-bills' ||
+    page === 'tren' ||
+    page === 'rahasia-gadis';
 
   return (
     <>
@@ -145,12 +164,49 @@ export function App() {
           />
         </div>
       )}
-      <Header currentPage={page} onNavigate={handleNavigate} stickyBelowHero={isTaskly} />
+      {page === 'alterra-bills' && (
+        <div className="case-hero-banner case-hero-banner--alterra">
+          <img
+            src="/assets/cases/alterra/hero.jpg"
+            alt="Alterra Bills website redesign showcase"
+            fetchPriority="high"
+          />
+        </div>
+      )}
+      {page === 'tren' && (
+        <div className="case-hero-banner case-hero-banner--tren">
+          <img
+            src="/assets/cases/tren/hero.jpg"
+            alt="Tren stock trading mobile app showcase"
+            fetchPriority="high"
+          />
+        </div>
+      )}
+      {page === 'rahasia-gadis' && (
+        <div className="case-hero-banner case-hero-banner--rahasia">
+          <img
+            src="/assets/cases/rahasia/hero.jpg"
+            alt="Rahasia Gadis community web platform showcase"
+            fetchPriority="high"
+          />
+        </div>
+      )}
+      <Header currentPage={page} onNavigate={handleNavigate} stickyBelowHero={isCaseStudy} />
       <main ref={mainRef} className="page-main" tabIndex={-1}>
-        {page === 'works' && <WorksPage onOpenTaskly={() => handleNavigate('taskly')} />}
+        {page === 'works' && (
+          <WorksPage
+            onOpenTaskly={() => handleNavigate('taskly')}
+            onOpenAlterra={() => handleNavigate('alterra-bills')}
+            onOpenTren={() => handleNavigate('tren')}
+            onOpenRahasia={() => handleNavigate('rahasia-gadis')}
+          />
+        )}
         {page === 'info' && <InfoPage />}
         {page === 'articles' && <ArticlesPage />}
         {page === 'taskly' && <TasklyCaseStudyPage />}
+        {page === 'alterra-bills' && <AlterraBillsCaseStudy />}
+        {page === 'tren' && <TrenCaseStudy />}
+        {page === 'rahasia-gadis' && <RahasiaGadisCaseStudy />}
       </main>
     </>
   );

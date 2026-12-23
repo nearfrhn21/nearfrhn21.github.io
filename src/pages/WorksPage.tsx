@@ -40,9 +40,17 @@ const SKILLS: { label: string; emphasis: boolean }[] = [
 
 interface WorksPageProps {
   onOpenTaskly: () => void;
+  onOpenAlterra: () => void;
+  onOpenTren: () => void;
+  onOpenRahasia: () => void;
 }
 
-export function WorksPage({ onOpenTaskly }: WorksPageProps) {
+export function WorksPage({
+  onOpenTaskly,
+  onOpenAlterra,
+  onOpenTren,
+  onOpenRahasia,
+}: WorksPageProps) {
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number } | null>(null);
   const [openWindow, setOpenWindow] = useState<ProjectWindowId | null>(null);
   const [windowMode, setWindowMode] = useState<WindowMode>('normal');
@@ -362,7 +370,24 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
           </article>
 
           {/* Card 3: Girl Community Laptop */}
-          <article className="work-card work-card--laptop" {...tooltipHandlers('Rahasia Gadis')}>
+          <article
+            className="work-card work-card--laptop work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Rahasia Gadis case study"
+            onClick={() => {
+              setTooltip(null);
+              onOpenRahasia();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setTooltip(null);
+                onOpenRahasia();
+              }
+            }}
+            {...tooltipHandlers('Rahasia Gadis')}
+          >
             <img
               src="/assets/work-laptop-community.png"
               alt="Rahasia Gadis web design on laptop"
@@ -371,13 +396,42 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
           </article>
 
           {/* Card 4: Alterra Bills (col-span-2) */}
-          <article className="work-card work-card--wide work-card--alterra" {...tooltipHandlers('Alterra Bills')}>
+          <article
+            className="work-card work-card--wide work-card--alterra work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Alterra Bills case study"
+            onClick={() => {
+              setTooltip(null);
+              onOpenAlterra();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setTooltip(null);
+                onOpenAlterra();
+              }
+            }}
+            {...tooltipHandlers('Alterra Bills')}
+          >
             <img
               src="/assets/work-alterra-bills.png"
               alt="Alterra Bills website redesign showcase"
               className="work-card-img"
             />
-            <span className="case-study-badge">Case Study</span>
+            <a
+              href="/works/alterra-bills"
+              className="case-study-badge"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setTooltip(null);
+                onOpenAlterra();
+              }}
+            >
+              Case Study
+            </a>
           </article>
 
           {/* Card 5: Baliverse */}
@@ -404,14 +458,43 @@ export function WorksPage({ onOpenTaskly }: WorksPageProps) {
           </article>
 
           {/* Card 6: Mobile Stock App 1 */}
-          <article className="work-card work-card--media" {...tooltipHandlers('Tren: Stock Trading')}>
+          <article
+            className="work-card work-card--media work-card--clickable"
+            role="button"
+            tabIndex={0}
+            aria-label="Open Tren: Stock Trading case study"
+            onClick={() => {
+              setTooltip(null);
+              onOpenTren();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setTooltip(null);
+                onOpenTren();
+              }
+            }}
+            {...tooltipHandlers('Tren: Stock Trading')}
+          >
             <img
               src="/assets/work-stock-app.png"
               alt="Tren: Stock Trading mobile investment app case study"
               className="work-card-img"
               loading="lazy"
             />
-            <span className="case-study-badge">Case Study</span>
+            <a
+              href="/works/tren"
+              className="case-study-badge"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setTooltip(null);
+                onOpenTren();
+              }}
+            >
+              Case Study
+            </a>
           </article>
 
           {/* Card 7: Sepulsa / Telkomsel Mobile App */}

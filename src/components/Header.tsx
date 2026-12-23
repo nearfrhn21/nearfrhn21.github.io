@@ -1,6 +1,13 @@
 import { useEffect, useId, useRef } from 'react';
 
-export type PageRoute = 'works' | 'info' | 'articles' | 'taskly';
+export type PageRoute =
+  | 'works'
+  | 'info'
+  | 'articles'
+  | 'taskly'
+  | 'alterra-bills'
+  | 'tren'
+  | 'rahasia-gadis';
 
 interface HeaderProps {
   currentPage: PageRoute;
@@ -13,6 +20,9 @@ const PAGE_TITLES: Record<PageRoute, string> = {
   info: 'Info / About',
   articles: 'Articles',
   taskly: 'Taskly',
+  'alterra-bills': 'Alterra Bills',
+  tren: 'Tren: Stock Trading',
+  'rahasia-gadis': 'Rahasia Gadis',
 };
 
 const NAV_ITEMS: { id: PageRoute; label: string; href: string }[] = [
@@ -105,7 +115,11 @@ export function Header({ currentPage, onNavigate, stickyBelowHero = false }: Hea
     onNavigate(page);
   };
 
-  const isCaseStudy = currentPage === 'taskly';
+  const isCaseStudy =
+    currentPage === 'taskly' ||
+    currentPage === 'alterra-bills' ||
+    currentPage === 'tren' ||
+    currentPage === 'rahasia-gadis';
 
   return (
     <header
