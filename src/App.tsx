@@ -44,13 +44,13 @@ function pathFromRoute(route: PageRoute): string {
 }
 
 const DOCUMENT_TITLES: Record<PageRoute, string> = {
-  works: 'Nugi Farhan — Selected Works',
-  info: 'Nugi Farhan — Info / About',
-  articles: 'Nugi Farhan — Articles',
-  taskly: 'Taskly: Your Mac’s everyday carry — Nugi Farhan',
-  'alterra-bills': 'Alterra Bills Website — Nugi Farhan',
-  tren: 'Tren: Stock Trading — Nugi Farhan',
-  telkomsel: 'Telkomsel Omnichannel — Nugi Farhan',
+  works: 'Nugi Farhan | Selected Works',
+  info: 'Nugi Farhan | Info / About',
+  articles: 'Nugi Farhan | Articles',
+  taskly: 'Taskly: Your Mac’s everyday carry | Nugi Farhan',
+  'alterra-bills': 'Alterra Bills Website | Nugi Farhan',
+  tren: 'Tren: Stock Trading | Nugi Farhan',
+  telkomsel: 'Telkomsel Omnichannel | Nugi Farhan',
 };
 
 const TASKLY_HERO_SRC = '/assets/taskly-hero-banner.png';

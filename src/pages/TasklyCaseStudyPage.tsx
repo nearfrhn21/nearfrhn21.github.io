@@ -68,7 +68,7 @@ export function TasklyCaseStudyPage() {
         <p className="cs-lead">
           Imagine Batman’s utility belt, but for your Mac. Taskly cuts the barrier between you and
           the job to be done. We’ve all had that moment where an amazing idea strikes, only for it
-          to vanish within seconds—and no matter how hard you try to recall it, it’s gone. Guess
+          to vanish within seconds, and no matter how hard you try to recall it, it’s gone. Guess
           what? You won’t have to struggle to remember your best ideas anymore. Taskly catches them
           for you.
         </p>
@@ -90,7 +90,7 @@ export function TasklyCaseStudyPage() {
             <p>
               However, working on limited MacBook storage alongside large design files and video
               assets makes storage-heavy desktop apps a real constraint. Beyond disk space, these
-              tools usually create workflow duplication—when engineering teams already track sprint
+              tools usually create workflow duplication. When engineering teams already track sprint
               work in Jira, maintaining a separate personal task database means logging everything
               twice.
             </p>
@@ -267,14 +267,14 @@ export function TasklyCaseStudyPage() {
         <div className="cs-narrow cs-prose">
           <p>
             I began the design process by sketching initial shapes around the letter &ldquo;T&rdquo;
-            and a checkmark. From there, I explored several variations—including a checkmark shaped
+            and a checkmark. From there, I explored several variations, including a checkmark shaped
             like a T, a T with a speed-motion effect, a T integrated with a clock hand, and a
             lowercase &ldquo;t&rdquo; paired with a notch silhouette.
           </p>
           <p>
             After testing these directions, I decided to move forward with the final concept: a
             notch rotated -90° combined with a checkmark. Depending on how a user looks at it, the
-            mark visually hints at multiple meanings at once—referencing the MacBook notch, task
+            mark visually hints at multiple meanings at once, referencing the MacBook notch, task
             completion, and the app&apos;s name. I crafted the final icon in Figma following
             Apple&apos;s app icon guidelines and validated its real-world appearance on macOS using
             Apple&apos;s IconSim tool.
@@ -364,7 +364,7 @@ export function TasklyCaseStudyPage() {
             </p>
             <p>
               To keep Taskly fast, private, and truly personal, I made intentional architectural
-              decisions—such as <strong>storing no external user data</strong> and maintaining an
+              decisions, such as <strong>storing no external user data</strong> and maintaining an
               ultra-small footprint.
             </p>
             <div className="cs-metrics-block">
@@ -406,7 +406,7 @@ export function TasklyCaseStudyPage() {
               Originally, I built Taskly purely as a personal utility and never planned to package a
               .dmg or release it publicly. However,{' '}
               <strong>it quickly became part of my daily workflow far more than I expected</strong>
-              —especially the three core views: Tasks, Notes, and Board.
+              , especially the three core views: Tasks, Notes, and Board.
             </p>
             <p>
               For someone who previously struggled to keep a clear overview of shifting to-dos,{' '}

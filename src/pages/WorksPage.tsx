@@ -17,13 +17,13 @@ const WORKFLOW_STEPS = [
     number: '2.',
     title: 'Design & Iterate',
     description:
-      'Then I do some visual exploration—mainly using Pinterest for references—before moving into Figma or straight into vibe coding. This phase usually involves a lot of back-and-forth iteration.',
+      'Then I do some visual exploration (mainly using Pinterest for references) before moving into Figma or straight into vibe coding. This phase usually involves a lot of back-and-forth iteration.',
   },
   {
     number: '3.',
     title: 'Ship & Validate',
     description:
-      'In the final stage, I test the latest concept with users and hand it off to developers—though lately, I’ve just been vibe-coding it myself.',
+      'In the final stage, I test the latest concept with users and hand it off to developers, though lately, I’ve just been vibe-coding it myself.',
   },
 ];
 
@@ -81,7 +81,7 @@ export function WorksPage({
 
   return (
     <div className="works-page">
-      <h1 className="sr-only">Selected Works — Nugi Farhan</h1>
+      <h1 className="sr-only">Selected Works - Nugi Farhan</h1>
 
       <div className="works-layout">
         <aside className="works-sidebar" aria-label="Profile overview">

@@ -16,17 +16,17 @@ interface ProjectWindowProps {
 const WINDOW_META: Record<ProjectWindowId, { name: string; title: string; thumb: string }> = {
   apdf: {
     name: 'aPDF',
-    title: 'aPDF — Brand & Icon Design',
+    title: 'aPDF - Brand & Icon Design',
     thumb: '/assets/work-apdf-icon.png',
   },
   baliverse: {
     name: 'Baliverse NFT',
-    title: 'Baliverse NFT — Web & Visual Design',
+    title: 'Baliverse NFT - Web & Visual Design',
     thumb: '/assets/work-baliverse.png',
   },
   rahasia: {
     name: 'Rahasia Gadis',
-    title: 'Rahasia Gadis — Community Web & Landing Page',
+    title: 'Rahasia Gadis - Community Web & Landing Page',
     thumb: '/assets/work-laptop-community.png',
   },
 };
@@ -448,7 +448,7 @@ function RahasiaGadisShowcase() {
         <h2 className="pw-rg-title">Designing a safe, personal space for women</h2>
         <p className="pw-rg-copy">
           When I first heard “Rahasia Gadis,” my immediate thought was, “Great, now I’m designing
-          secrets.” Turns out, it wasn’t about secrets at all—it was about crafting a warm,
+          secrets.” Turns out, it wasn’t about secrets at all. It was about crafting a warm,
           welcoming platform for women aged 18–32 by immersing in their social community, tone, and
           emotional resonance.
         </p>
@@ -471,7 +471,7 @@ function RahasiaGadisShowcase() {
             <span className="pw-rg-phase">Phase 01</span>
             <h3>Core Community Website</h3>
             <p>
-              Designed a private sharing platform—anchored by the Confession Room—alongside
+              Designed a private sharing platform, anchored by the Confession Room, alongside
               sitemaps, wireframes, and a friendly visual language.
             </p>
           </div>
@@ -510,7 +510,7 @@ function RahasiaGadisShowcase() {
       <section className="pw-slide pw-rg-outro">
         <p>
           Designing outside my own daily perspective taught me the value of observation and
-          flexibility—good UI isn’t about projecting personal style, it’s about making the audience
+          flexibility. Good UI isn’t about projecting personal style, it’s about making the audience
           feel understood.
         </p>
         <a

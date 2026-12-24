@@ -65,7 +65,7 @@ export function AlterraBillsCaseStudy() {
             </p>
             <p>
               Before we start, we needed to test the assumption. We already knew the business
-              inside out—which meant we couldn’t trust our own reading of the pages. We needed to
+              inside out, which meant we couldn’t trust our own reading of the pages. We needed to
               test with people who had zero prior knowledge of Alterra Bills.
             </p>
           </div>
@@ -116,7 +116,7 @@ export function AlterraBillsCaseStudy() {
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              Before Revamp — vague headline and generic illustration failed to explain Alterra Bills’s B2B aggregator model.
+              Before Revamp: vague headline and generic illustration failed to explain Alterra Bills’s B2B aggregator model.
             </figcaption>
           </figure>
         </div>
@@ -246,7 +246,7 @@ export function AlterraBillsCaseStudy() {
                 decoding="async"
               />
               <figcaption className="cs-figcaption">
-                Final responsive desktop pages — solution-first hero, partner trust strip, and homepage FAQ.
+                Final responsive desktop pages: solution-first hero, partner trust strip, and homepage FAQ.
               </figcaption>
             </figure>
 
@@ -274,7 +274,7 @@ export function AlterraBillsCaseStudy() {
           <div className="cs-prose">
             <p>
               Following the revamp, Alterra Bills landed several new partners and billers directly
-              through the website—a pipeline that continues to grow today. Restructuring the site
+              through the website, a pipeline that continues to grow today. Restructuring the site
               also reduced low-intent traffic, shifting inquiries toward qualified investor leads
               and protecting valuable business opportunities.
             </p>
@@ -390,7 +390,7 @@ export function TrenCaseStudy() {
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              Tren UI system — stock detail overview, transaction badges, community voting cards, and interactive button states.
+              Tren UI system: stock detail overview, transaction badges, community voting cards, and interactive button states.
             </figcaption>
           </figure>
         </div>
@@ -435,7 +435,7 @@ export function TrenCaseStudy() {
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              Detail Emiten exploration—balancing dense financial data with fast buy/sell actions.
+              Detail Emiten exploration, balancing dense financial data with fast buy/sell actions.
             </figcaption>
           </figure>
         </div>
@@ -460,7 +460,7 @@ export function TrenCaseStudy() {
               <span className="cs-step-num">Iteration 01</span>
               <h3 className="cs-step-title">Exploring Customization</h3>
               <p className="cs-step-desc">
-                Explored modular, customizable home screens as a differentiator—then cut it after
+                Explored modular, customizable home screens as a differentiator, then cut it after
                 weighing engineering complexity against actual investor value.
               </p>
             </div>
@@ -478,7 +478,7 @@ export function TrenCaseStudy() {
               <span className="cs-step-num">Iteration 03</span>
               <h3 className="cs-step-title">Community-Driven Pivot</h3>
               <p className="cs-step-desc">
-                Introduced social trader profiles, predictions, and transparent trade tracking—earning
+                Introduced social trader profiles, predictions, and transparent trade tracking, earning
                 full stakeholder buy-in to advance into high-fidelity UI.
               </p>
             </div>
@@ -508,7 +508,7 @@ export function TrenCaseStudy() {
           </h2>
           <div className="cs-prose">
             <p>
-              Across hundreds of Figma screens, we structured Tren around six focused surfaces—from
+              Across hundreds of Figma screens, we structured Tren around six focused surfaces, from
               daily market scanning to following experienced traders. Theme illustrations on Home
               were created by Alzea Arafat.
             </p>
@@ -612,7 +612,7 @@ export function TrenCaseStudy() {
           </h2>
           <div className="cs-prose">
             <p>
-              Once prototypes were signed off, I worked closely with Flutter engineers—guiding
+              Once prototypes were signed off, I worked closely with Flutter engineers, guiding
               asset slicing, styling details, and running screen-by-screen visual QA until launch.
             </p>
             <p>
@@ -668,7 +668,7 @@ export function RahasiaGadisCaseStudy() {
 
         <p className="cs-lead">
           When I first heard “Rahasia Gadis,” my immediate thought was, “Great, now I’m designing
-          secrets.” In reality, it wasn’t about secrets at all—it was about crafting a digital space
+          secrets.” In reality, it wasn’t about secrets at all. It was about crafting a digital space
           that felt warm, welcoming, and emotionally safe for Indonesia’s largest women’s community.
         </p>
       </header>
@@ -681,8 +681,8 @@ export function RahasiaGadisCaseStudy() {
           </h2>
           <div className="cs-prose">
             <p>
-              Designing for women aged 18 to 32—spanning university students and young
-              professionals—meant setting aside personal taste and listening carefully. I immersed
+              Designing for women aged 18 to 32 (spanning university students and young
+              professionals) meant setting aside personal taste and listening carefully. I immersed
               myself in Rahasia Gadis’s social media community, observing how members spoke to one
               another, what visual tones resonated with them, and what made them feel comfortable
               opening up.
@@ -748,7 +748,7 @@ export function RahasiaGadisCaseStudy() {
           </h2>
           <div className="cs-prose">
             <p>
-              At the heart of the platform was the <strong>Confession Room</strong>—a space for
+              At the heart of the platform was the <strong>Confession Room</strong>, a space for
               private, judgment-free sharing open to everyone, anchored around the everyday stories
               of young women. Alongside it, we designed dedicated festival surfaces like{' '}
               <strong>The Girl Fest</strong> to bridge online community energy with offline events.
@@ -765,7 +765,7 @@ export function RahasiaGadisCaseStudy() {
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              Confession Room — designed to make private sharing feel calm, supportive, and human.
+              Confession Room: designed to make private sharing feel calm, supportive, and human.
             </figcaption>
           </figure>
 
@@ -777,7 +777,7 @@ export function RahasiaGadisCaseStudy() {
               decoding="async"
             />
             <figcaption className="cs-figcaption">
-              The Girl Fest — vibrant campaign storytelling translating community spirit to live events.
+              The Girl Fest: vibrant campaign storytelling translating community spirit to live events.
             </figcaption>
           </figure>
         </div>
@@ -794,7 +794,7 @@ export function RahasiaGadisCaseStudy() {
               Rahasia Gadis was a lesson in observation and flexibility. Sitemaps shifted as
               priorities evolved between the main platform and campaign landing pages, and designing
               for an audience whose daily perspective differed from my own reinforced a core truth:
-              good UI isn’t about projecting your own style—it’s about making the people on the
+              good UI isn’t about projecting your own style, it’s about making the people on the
               other side feel understood.
             </p>
           </div>
@@ -833,8 +833,8 @@ export function TelkomselCaseStudy() {
         </ul>
 
         <p className="cs-lead">
-          Omnichannel blends multiple retail channels—physical stores, websites, social media, and
-          apps—into one seamless shopping experience. Initiated by Business Development to address
+          Omnichannel blends multiple retail channels (physical stores, websites, social media, and
+          apps) into one seamless shopping experience. Initiated by Business Development to address
           low transaction volume in specific Telkomsel channels, this two-week project focused on
           running targeted paket data campaigns on Sepulsa.com without disrupting the platform’s
           existing BAU flow.
@@ -902,7 +902,7 @@ export function TelkomselCaseStudy() {
           <div className="cs-prose">
             <p>
               Rather than burning engineering resources building multiple funnels, I explored three
-              distinct entry-point concepts alongside a guided transition screen—then pitched them
+              distinct entry-point concepts alongside a guided transition screen, then pitched them
               with Product Manager Tjuaca to align stakeholders on a single high-intent winner.
             </p>
           </div>
@@ -918,7 +918,7 @@ export function TelkomselCaseStudy() {
                 decoding="async"
               />
               <div className="cs-media-card-body">
-                <h3>Wireframe 1 — Product Category Entry</h3>
+                <h3>Wireframe 1: Product Category Entry</h3>
                 <p>Strong awareness, but collided with the existing “Paket Data” category and caused navigation confusion.</p>
               </div>
             </figure>
@@ -931,7 +931,7 @@ export function TelkomselCaseStudy() {
                 decoding="async"
               />
               <div className="cs-media-card-body">
-                <h3>Wireframe 2 — Homepage Banners &amp; Articles</h3>
+                <h3>Wireframe 2: Homepage Banners &amp; Articles</h3>
                 <p>Broad reach on the homepage, but diluted intent by targeting visitors shopping for other products.</p>
               </div>
             </figure>
@@ -944,7 +944,7 @@ export function TelkomselCaseStudy() {
                 decoding="async"
               />
               <div className="cs-media-card-body">
-                <h3>Wireframe 3 — Contextual Paket Data Banner (Selected)</h3>
+                <h3>Wireframe 3: Contextual Paket Data Banner (Selected)</h3>
                 <p>Placed directly inside the Paket Data page to capture users already primed to purchase mobile data.</p>
               </div>
             </figure>
@@ -974,7 +974,7 @@ export function TelkomselCaseStudy() {
           <div className="cs-prose">
             <p>
               With Wireframe #3 approved, we shipped the contextual promo banner directly inside the
-              Sepulsa Paket Data flow—keeping the core BAU checkout untouched while smoothly routing
+              Sepulsa Paket Data flow, keeping the core BAU checkout untouched while smoothly routing
               high-intent Telkomsel buyers into the omnichannel campaign.
             </p>
           </div>
@@ -1026,7 +1026,7 @@ export function TelkomselCaseStudy() {
 
           <div className="cs-prose" style={{ marginBlockStart: '24px' }}>
             <p>
-              This sprint reinforced that product design is all about focused iteration—and being
+              This sprint reinforced that product design is all about focused iteration, and being
               proactive with validation. Bringing A/B testing into the process earlier would have
               surfaced clearer quantitative signals sooner and reduced our reliance on post-launch
               adjustments.
