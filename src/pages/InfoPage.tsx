@@ -20,20 +20,54 @@ export function InfoPage() {
 
   return (
     <div className="info-page">
-      <h1 className="sr-only">Info / About — Nugi Farhan</h1>
+      <section className="info-header" aria-label="Biography">
+        <h1 className="info-greeting">Hi! 👋</h1>
 
-      <section className="info-bio" aria-label="Biography">
-        <p>
-          I’m Nugi Farhan, a Product Designer based in Bogor, Indonesia. Over the past 6 years,
-          I’ve focused on turning product vision into shipped experiences. My work blends
-          observational research and user interviews, backed by a Computer Science background that
-          lets me prototype and experiment directly using code or AI.
-        </p>
-        <p>
-          Besides my design career, I co-own and manage a retail pharmacy, mentor students at
-          Dicoding, and create content about chess. Recently, I continued my studies at BINUS,
-          pursuing a master&apos;s degree in design.
-        </p>
+        <div className="info-bio">
+          <p>
+            I’m Nugi Farhan, a Product Designer based in Bogor, Indonesia. Over the past 6 years,
+            I’ve focused on turning product vision into shipped experiences. My work blends
+            observational research and user interviews, backed by a Computer Science background that
+            lets me prototype and experiment directly using code or AI.
+          </p>
+          <p>
+            Besides my design career, I co-own and manage a retail pharmacy, mentor students at
+            Dicoding, and create content about chess. Recently, I continued my studies at BINUS,
+            pursuing a master&apos;s degree in design.
+          </p>
+        </div>
+
+        <div className="info-actions" aria-label="Social links and resume">
+          <a
+            href="https://www.instagram.com/nearfrhn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="info-social-link"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <img src="/assets/icon-instagram.svg" alt="" width={32} height={32} />
+          </a>
+          <a
+            href="https://www.youtube.com/@nearfrhn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="info-social-link"
+            aria-label="YouTube"
+            title="YouTube"
+          >
+            <img src="/assets/icon-youtube.svg" alt="" width={32} height={32} />
+          </a>
+          <span className="info-actions-divider" aria-hidden="true" />
+          <a
+            href="https://drive.google.com/file/d/1FKu-coDmK7J7pn4Bc04SNRDKRIEFVw1s/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="info-resume-btn"
+          >
+            Download Resume
+          </a>
+        </div>
       </section>
 
       <section className="info-gallery" aria-label="Personal and work photos">
