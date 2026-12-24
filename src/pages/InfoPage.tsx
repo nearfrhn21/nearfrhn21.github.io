@@ -39,6 +39,25 @@ export function InfoPage() {
 
         <div className="info-actions" aria-label="Social links and resume">
           <a
+            href="https://drive.google.com/file/d/1FKu-coDmK7J7pn4Bc04SNRDKRIEFVw1s/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="info-resume-btn"
+          >
+            Download Resume
+          </a>
+          <span className="info-actions-divider" aria-hidden="true" />
+          <a
+            href="https://www.linkedin.com/in/nearfrhn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="info-social-link"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <img src="/assets/icon-linkedin.svg" alt="" width={32} height={32} />
+          </a>
+          <a
             href="https://www.instagram.com/nearfrhn/"
             target="_blank"
             rel="noopener noreferrer"
@@ -57,15 +76,6 @@ export function InfoPage() {
             title="YouTube"
           >
             <img src="/assets/icon-youtube.svg" alt="" width={32} height={32} />
-          </a>
-          <span className="info-actions-divider" aria-hidden="true" />
-          <a
-            href="https://drive.google.com/file/d/1FKu-coDmK7J7pn4Bc04SNRDKRIEFVw1s/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="info-resume-btn"
-          >
-            Download Resume
           </a>
         </div>
       </section>

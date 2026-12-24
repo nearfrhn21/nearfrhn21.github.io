@@ -72,9 +72,9 @@ export function ArticlesPage() {
         </p>
 
         <ul className="articles-list">
-          {ARTICLES.map((article, index) => (
-            <li key={article.id} className="article-card-slot">
-              <article className="article-card">
+          {ARTICLES.map((article, index) => {
+            const cardContent = (
+              <>
                 <div className="article-thumb">
                   <img
                     src={article.image}
@@ -92,18 +92,7 @@ export function ArticlesPage() {
                 </div>
 
                 <div className="article-body">
-                  {article.href ? (
-                    <a
-                      href={article.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="article-title-link"
-                    >
-                      <h2 className="article-title">{article.title}</h2>
-                    </a>
-                  ) : (
-                    <h2 className="article-title">{article.title}</h2>
-                  )}
+                  <h2 className="article-title">{article.title}</h2>
 
                   <ul className="article-tags" aria-label="Article metadata">
                     <li className="article-tag">{article.category}</li>
@@ -111,9 +100,26 @@ export function ArticlesPage() {
                     <li className="article-tag">{article.publication}</li>
                   </ul>
                 </div>
-              </article>
-            </li>
-          ))}
+              </>
+            );
+
+            return (
+              <li key={article.id} className="article-card-slot">
+                {article.href ? (
+                  <a
+                    href={article.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="article-card article-card--link"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <article className="article-card">{cardContent}</article>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>

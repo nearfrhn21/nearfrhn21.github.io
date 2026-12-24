@@ -244,21 +244,39 @@
   transform-origin: top center;
 }
 
-@container (max-width: 510px) {
+@container (max-width: 590px) {
   .ti-device {
-    transform: scale(0.86);
+    transform: scale(0.84);
   }
 }
 
-@container (max-width: 430px) {
+@container (max-width: 510px) {
   .ti-device {
-    transform: scale(0.74);
+    transform: scale(0.72);
+  }
+}
+
+@container (max-width: 450px) {
+  .ti-device {
+    transform: scale(0.62);
+  }
+}
+
+@container (max-width: 395px) {
+  .ti-device {
+    transform: scale(0.54);
   }
 }
 
 @container (max-width: 350px) {
   .ti-device {
-    transform: scale(0.65);
+    transform: scale(0.48);
+  }
+}
+
+@media (max-width: 639px) {
+  .ti-stage {
+    block-size: 290px;
   }
 }
 

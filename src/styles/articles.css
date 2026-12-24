@@ -85,12 +85,13 @@
   gap: 16px;
 }
 
-.article-title-link {
-  display: block;
-  border-radius: 4px;
+.article-card--link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
-.article-title-link:hover .article-title {
+.article-card--link:hover .article-title {
   color: var(--color-accent);
 }
 
