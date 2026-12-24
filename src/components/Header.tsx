@@ -1,28 +1,16 @@
 import { useEffect, useId, useRef } from 'react';
 
-export type PageRoute =
-  | 'works'
-  | 'info'
-  | 'articles'
-  | 'taskly'
-  | 'alterra-bills'
-  | 'tren'
-  | 'telkomsel';
+export type PageRoute = 'works' | 'info' | 'articles';
 
 interface HeaderProps {
   currentPage: PageRoute;
   onNavigate: (page: PageRoute) => void;
-  stickyBelowHero?: boolean;
 }
 
 const PAGE_TITLES: Record<PageRoute, string> = {
   works: 'Selected Works',
   info: 'Info / About',
   articles: 'Articles',
-  taskly: 'Taskly',
-  'alterra-bills': 'Alterra Bills',
-  tren: 'Tren: Stock Trading',
-  telkomsel: 'Telkomsel Omnichannel',
 };
 
 const NAV_ITEMS: { id: PageRoute; label: string; href: string }[] = [
@@ -31,7 +19,7 @@ const NAV_ITEMS: { id: PageRoute; label: string; href: string }[] = [
   { id: 'articles', label: 'Articles', href: '/articles' },
 ];
 
-export function Header({ currentPage, onNavigate, stickyBelowHero = false }: HeaderProps) {
+export function Header({ currentPage, onNavigate }: HeaderProps) {
   const menuId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -115,73 +103,26 @@ export function Header({ currentPage, onNavigate, stickyBelowHero = false }: Hea
     onNavigate(page);
   };
 
-  const isCaseStudy =
-    currentPage === 'taskly' ||
-    currentPage === 'alterra-bills' ||
-    currentPage === 'tren' ||
-    currentPage === 'telkomsel';
-
   return (
-    <header
-      ref={headerRef}
-      className={stickyBelowHero ? 'site-header site-header--sticky' : 'site-header'}
-    >
+    <header ref={headerRef} className="site-header">
       <div ref={innerRef} className="header-inner">
         <div className="brand-pill">
-          {isCaseStudy ? (
-            <>
-              <a
-                href="/"
-                className="brand-back-link"
-                aria-label="Back to Selected Works"
-                onClick={(e) => handleLinkClick(e, 'works')}
-              >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M19 12H5m0 0l6 6m-6-6l6-6"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </a>
-              <div className="brand-divider" aria-hidden="true" />
-              <a
-                href="/"
-                className="brand-logo-link"
-                aria-label="Nugi Farhan — Home"
-                onClick={(e) => handleLinkClick(e, 'works')}
-              >
-                <img
-                  src="/assets/nugi-farhan-logo.svg"
-                  alt="nugi farhan"
-                  className="brand-logo-img"
-                  width={85}
-                  height={16}
-                />
-              </a>
-            </>
-          ) : (
-            <>
-              <a
-                href="/"
-                className="brand-logo-link"
-                aria-label="Nugi Farhan — Home"
-                onClick={(e) => handleLinkClick(e, 'works')}
-              >
-                <img
-                  src="/assets/nugi-farhan-logo.svg"
-                  alt="nugi farhan"
-                  className="brand-logo-img"
-                  width={85}
-                  height={16}
-                />
-              </a>
-              <div className="brand-divider" aria-hidden="true" />
-              <p className="brand-page-title">{PAGE_TITLES[currentPage]}</p>
-            </>
-          )}
+          <a
+            href="/"
+            className="brand-logo-link"
+            aria-label="Nugi Farhan - Home"
+            onClick={(e) => handleLinkClick(e, 'works')}
+          >
+            <img
+              src="/assets/nugi-farhan-logo.svg"
+              alt="nugi farhan"
+              className="brand-logo-img"
+              width={85}
+              height={16}
+            />
+          </a>
+          <div className="brand-divider" aria-hidden="true" />
+          <p className="brand-page-title">{PAGE_TITLES[currentPage]}</p>
         </div>
 
         <div className="nav-pill">

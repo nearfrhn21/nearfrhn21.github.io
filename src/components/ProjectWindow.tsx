@@ -1,7 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { TasklyCaseStudyPage } from '../pages/TasklyCaseStudyPage';
+import {
+  AlterraBillsCaseStudy,
+  TrenCaseStudy,
+  TelkomselCaseStudy,
+} from '../pages/CaseStudyPages';
 import '../styles/project-window.css';
 
-export type ProjectWindowId = 'apdf' | 'baliverse' | 'rahasia';
+export type ProjectWindowId =
+  | 'taskly'
+  | 'apdf'
+  | 'rahasia'
+  | 'alterra-bills'
+  | 'baliverse'
+  | 'tren'
+  | 'telkomsel';
 export type WindowMode = 'normal' | 'maximized' | 'minimized';
 
 interface ProjectWindowProps {
@@ -13,23 +26,62 @@ interface ProjectWindowProps {
   onRestore: () => void;
 }
 
-const WINDOW_META: Record<ProjectWindowId, { name: string; title: string; thumb: string }> = {
+export const PROJECT_WINDOW_META: Record<
+  ProjectWindowId,
+  { name: string; title: string; docTitle: string; slug: string; thumb: string }
+> = {
+  taskly: {
+    name: 'Taskly',
+    title: 'Taskly - Your Mac’s everyday carry',
+    docTitle: 'Taskly: Your Mac’s everyday carry | Nugi Farhan',
+    slug: 'taskly',
+    thumb: '/assets/taskly-hero-banner.png',
+  },
   apdf: {
     name: 'aPDF',
     title: 'aPDF - Brand & Icon Design',
+    docTitle: 'aPDF | Nugi Farhan',
+    slug: 'apdf',
     thumb: '/assets/work-apdf-icon.png',
-  },
-  baliverse: {
-    name: 'Baliverse NFT',
-    title: 'Baliverse NFT - Web & Visual Design',
-    thumb: '/assets/work-baliverse.png',
   },
   rahasia: {
     name: 'Rahasia Gadis',
     title: 'Rahasia Gadis - Community Web & Landing Page',
+    docTitle: 'Rahasia Gadis | Nugi Farhan',
+    slug: 'rahasia-gadis',
     thumb: '/assets/work-laptop-community.png',
   },
+  'alterra-bills': {
+    name: 'Alterra Bills',
+    title: 'Alterra Bills - Website Revamp',
+    docTitle: 'Alterra Bills Website | Nugi Farhan',
+    slug: 'alterra-bills',
+    thumb: '/assets/work-alterra-bills.png',
+  },
+  baliverse: {
+    name: 'Baliverse NFT',
+    title: 'Baliverse NFT - Web & Visual Design',
+    docTitle: 'Baliverse NFT | Nugi Farhan',
+    slug: 'baliverse',
+    thumb: '/assets/work-baliverse.png',
+  },
+  tren: {
+    name: 'Tren: Stock Trading',
+    title: 'Tren - Stock Trading App',
+    docTitle: 'Tren: Stock Trading | Nugi Farhan',
+    slug: 'tren',
+    thumb: '/assets/work-stock-app.png',
+  },
+  telkomsel: {
+    name: 'Telkomsel Omnichannel',
+    title: 'Telkomsel Omnichannel - Growth Case Study',
+    docTitle: 'Telkomsel Omnichannel | Nugi Farhan',
+    slug: 'telkomsel-omnichannel',
+    thumb: '/assets/work-sepulsa-app.png',
+  },
 };
+
+const WINDOW_META = PROJECT_WINDOW_META;
 
 function truncateLabel(label: string, maxChars = 16): string {
   if (label.length <= maxChars) return label;
@@ -499,6 +551,13 @@ export function ProjectWindow({
   const meta = WINDOW_META[projectId];
   const isMinimized = mode === 'minimized';
   const isMaximized = mode === 'maximized';
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
+  }, [projectId]);
 
   // Close on Escape and lock body scroll while open (not minimized)
   useEffect(() => {
@@ -594,10 +653,58 @@ export function ProjectWindow({
           <span className="pw-titlebar-spacer" aria-hidden="true" />
         </header>
 
-        <div className="pw-body">
+        <div ref={bodyRef} className="pw-body">
+          {projectId === 'taskly' && (
+            <div className="pw-case-study">
+              <div className="pw-case-hero pw-case-hero--taskly">
+                <img
+                  src="/assets/taskly-hero-banner.png"
+                  alt="Taskly app sitting under the macOS notch"
+                  decoding="async"
+                />
+              </div>
+              <TasklyCaseStudyPage />
+            </div>
+          )}
           {projectId === 'apdf' && <ApdfShowcase />}
-          {projectId === 'baliverse' && <BaliverseShowcase />}
           {projectId === 'rahasia' && <RahasiaGadisShowcase />}
+          {projectId === 'alterra-bills' && (
+            <div className="pw-case-study">
+              <div className="pw-case-hero pw-case-hero--alterra">
+                <img
+                  src="/assets/cases/alterra/hero-laptop.jpg"
+                  alt="Alterra Bills redesigned website on a laptop"
+                  decoding="async"
+                />
+              </div>
+              <AlterraBillsCaseStudy />
+            </div>
+          )}
+          {projectId === 'baliverse' && <BaliverseShowcase />}
+          {projectId === 'tren' && (
+            <div className="pw-case-study">
+              <div className="pw-case-hero pw-case-hero--tren">
+                <img
+                  src="/assets/cases/tren/hero-figma.jpg"
+                  alt="Tren stock trading mobile app showcase"
+                  decoding="async"
+                />
+              </div>
+              <TrenCaseStudy />
+            </div>
+          )}
+          {projectId === 'telkomsel' && (
+            <div className="pw-case-study">
+              <div className="pw-case-hero pw-case-hero--telkomsel">
+                <img
+                  src="/assets/cases/telkomsel/hero.png"
+                  alt="Telkomsel Omnichannel campaign on Sepulsa mobile web"
+                  decoding="async"
+                />
+              </div>
+              <TelkomselCaseStudy />
+            </div>
+          )}
         </div>
       </div>
     </div>

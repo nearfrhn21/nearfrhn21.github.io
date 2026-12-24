@@ -39,26 +39,23 @@ const SKILLS: { label: string; emphasis: boolean }[] = [
 ];
 
 interface WorksPageProps {
-  onOpenTaskly: () => void;
-  onOpenAlterra: () => void;
-  onOpenTren: () => void;
-  onOpenTelkomsel: () => void;
+  activeProject: ProjectWindowId | null;
+  onOpenProject: (id: ProjectWindowId) => void;
+  onCloseProject: () => void;
 }
 
 export function WorksPage({
-  onOpenTaskly,
-  onOpenAlterra,
-  onOpenTren,
-  onOpenTelkomsel,
+  activeProject,
+  onOpenProject,
+  onCloseProject,
 }: WorksPageProps) {
   const [tooltip, setTooltip] = useState<{ label: string; x: number; y: number } | null>(null);
-  const [openWindow, setOpenWindow] = useState<ProjectWindowId | null>(null);
   const [windowMode, setWindowMode] = useState<WindowMode>('normal');
 
   const handleOpenProjectWindow = (id: ProjectWindowId) => {
     setTooltip(null);
-    setOpenWindow(id);
     setWindowMode('normal');
+    onOpenProject(id);
   };
 
   const tooltipHandlers = (label: string) => ({
@@ -233,9 +230,15 @@ export function WorksPage({
           {/* Card 1: Board App Case Study (col-span-2) */}
           <article
             className="work-card work-card--wide work-card--board work-card--clickable"
-            onClick={() => {
-              setTooltip(null);
-              onOpenTaskly();
+            role="button"
+            tabIndex={0}
+            aria-label="Open Taskly case study"
+            onClick={() => handleOpenProjectWindow('taskly')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleOpenProjectWindow('taskly');
+              }
             }}
             onPointerEnter={(e) => {
               const preload = new Image();
@@ -336,8 +339,7 @@ export function WorksPage({
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 e.stopPropagation();
-                setTooltip(null);
-                onOpenTaskly();
+                handleOpenProjectWindow('taskly');
               }}
             >
               Case Study
@@ -397,15 +399,11 @@ export function WorksPage({
             role="button"
             tabIndex={0}
             aria-label="Open Alterra Bills case study"
-            onClick={() => {
-              setTooltip(null);
-              onOpenAlterra();
-            }}
+            onClick={() => handleOpenProjectWindow('alterra-bills')}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setTooltip(null);
-                onOpenAlterra();
+                handleOpenProjectWindow('alterra-bills');
               }
             }}
             {...tooltipHandlers('Alterra Bills')}
@@ -422,8 +420,7 @@ export function WorksPage({
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 e.stopPropagation();
-                setTooltip(null);
-                onOpenAlterra();
+                handleOpenProjectWindow('alterra-bills');
               }}
             >
               Case Study
@@ -459,15 +456,11 @@ export function WorksPage({
             role="button"
             tabIndex={0}
             aria-label="Open Tren: Stock Trading case study"
-            onClick={() => {
-              setTooltip(null);
-              onOpenTren();
-            }}
+            onClick={() => handleOpenProjectWindow('tren')}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setTooltip(null);
-                onOpenTren();
+                handleOpenProjectWindow('tren');
               }
             }}
             {...tooltipHandlers('Tren: Stock Trading')}
@@ -485,8 +478,7 @@ export function WorksPage({
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 e.stopPropagation();
-                setTooltip(null);
-                onOpenTren();
+                handleOpenProjectWindow('tren');
               }}
             >
               Case Study
@@ -499,15 +491,11 @@ export function WorksPage({
             role="button"
             tabIndex={0}
             aria-label="Open Telkomsel Omnichannel case study"
-            onClick={() => {
-              setTooltip(null);
-              onOpenTelkomsel();
-            }}
+            onClick={() => handleOpenProjectWindow('telkomsel')}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                setTooltip(null);
-                onOpenTelkomsel();
+                handleOpenProjectWindow('telkomsel');
               }
             }}
             {...tooltipHandlers('Telkomsel Omnichannel')}
@@ -525,8 +513,7 @@ export function WorksPage({
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 e.stopPropagation();
-                setTooltip(null);
-                onOpenTelkomsel();
+                handleOpenProjectWindow('telkomsel');
               }}
             >
               Case Study
@@ -547,13 +534,13 @@ export function WorksPage({
         </div>
       )}
 
-      {openWindow && (
+      {activeProject && (
         <ProjectWindow
-          projectId={openWindow}
+          projectId={activeProject}
           mode={windowMode}
           onClose={() => {
-            setOpenWindow(null);
             setWindowMode('normal');
+            onCloseProject();
           }}
           onMinimize={() => setWindowMode('minimized')}
           onToggleMaximize={() =>

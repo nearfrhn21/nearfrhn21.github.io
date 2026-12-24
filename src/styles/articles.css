@@ -91,10 +91,6 @@
   cursor: pointer;
 }
 
-.article-card--link:hover .article-title {
-  color: var(--color-accent);
-}
-
 .article-title {
   margin: 0;
   font-family: var(--font-serif);

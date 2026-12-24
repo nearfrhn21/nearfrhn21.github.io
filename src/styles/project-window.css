@@ -729,6 +729,100 @@
 }
 
 /* ==========================================================================
+   Embedded Case Studies (Taskly, Alterra Bills, Tren, Telkomsel)
+   ========================================================================== */
+
+.pw-case-study {
+  background: var(--color-bg);
+  container-type: inline-size;
+}
+
+.pw-case-hero {
+  overflow: hidden;
+}
+
+.pw-case-hero img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.pw-case-hero--taskly {
+  background: linear-gradient(180deg, #4b79ff 0%, #5685ff 100%);
+}
+
+.pw-case-hero--alterra {
+  background: #f2f4f8;
+  max-block-size: 420px;
+}
+
+.pw-case-hero--alterra img {
+  max-block-size: 420px;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.pw-case-hero--tren {
+  background: #0d0e11;
+}
+
+.pw-case-hero--telkomsel {
+  background: #f5f5f3;
+}
+
+.pw-case-study .taskly-page {
+  padding-block-start: 40px;
+  padding-block-end: 72px;
+}
+
+.pw-case-study .cs-narrow,
+.pw-case-study .cs-wide,
+.pw-case-study .cs-opportunity-row,
+.pw-case-study .cs-diagram-figure {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+.pw-case-study .cs-opportunity-row {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 787px;
+  gap: 12px;
+}
+
+.pw-case-study .cs-opportunity-callout {
+  grid-column: 1;
+  justify-self: start;
+  margin-inline-end: 0;
+}
+
+.pw-case-study .cs-opportunity-line,
+.pw-case-study .cs-opportunity-bracket {
+  display: none;
+}
+
+.pw-case-study .cs-opportunity-text {
+  grid-column: 1;
+}
+
+.pw-case-study .cs-compare-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (max-width: 720px) {
+  .pw-case-study .cs-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pw-case-study .cs-prompts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pw-case-study .cs-iconography-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    Animations & Responsive
    ========================================================================== */
 
