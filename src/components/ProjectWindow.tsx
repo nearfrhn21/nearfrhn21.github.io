@@ -384,81 +384,96 @@ function RahasiaGadisShowcase() {
         />
       </section>
 
-      {/* Slide 2: Story & Meta */}
-      <section className="pw-slide pw-rg-intro" aria-label="Rahasia Gadis overview">
+      {/* Slide 2: Intro */}
+      <section className="pw-slide pw-rg-section pw-rg-section--tint" aria-label="Rahasia Gadis overview">
         <div className="pw-rg-meta">
           <span>UI Designer</span>
           <span>2022</span>
           <span>1 Year</span>
           <span>United Creative</span>
         </div>
-        <h2 className="pw-rg-title">Designing a safe, personal space for women</h2>
         <p className="pw-rg-copy">
-          When I first heard “Rahasia Gadis,” my immediate thought was, “Great, now I’m designing
-          secrets.” Turns out, it wasn’t about secrets at all. It was about crafting a warm,
-          welcoming platform for women aged 18–32 by immersing in their social community, tone, and
-          emotional resonance.
+          When I first heard “Rahasia Gadis,” I thought, “Great, now I’m designing secrets.” Turns
+          out, it’s not about secrets at all, it’s about creating a space that feels personal,
+          welcoming, and tailored to its audience. This project pushed me to step outside my comfort
+          zone and design for a perspective I don’t live every day.
+        </p>
+        <p className="pw-rg-copy">
+          When designing this product, I paid close attention to visual design and emotional
+          resonance to ensure it aligned with the target audience. I observed user behavior,
+          explored what influences their choices, and analyzed the tones and styles they connect
+          with. Part of this process involved diving into Rahasia Gadis’ social media to better
+          understand their audience and characteristics.
         </p>
       </section>
 
-      {/* Slide 3: Events */}
-      <section className="pw-slide pw-rg-media">
-        <img
-          src="/assets/cases/rahasia/events.jpg"
-          alt="Rahasia Gadis community events page"
-          loading="lazy"
-          decoding="async"
-        />
-      </section>
-
-      {/* Slide 4: Two-Phase Scope */}
-      <section className="pw-slide pw-rg-scope" aria-label="Project scope">
-        <div className="pw-rg-scope-grid">
-          <div className="pw-rg-scope-card">
-            <span className="pw-rg-phase">Phase 01</span>
-            <h3>Core Community Website</h3>
-            <p>
-              Designed a private sharing platform, anchored by the Confession Room, alongside
-              sitemaps, wireframes, and a friendly visual language.
-            </p>
-          </div>
-          <div className="pw-rg-scope-card">
-            <span className="pw-rg-phase">Phase 02</span>
-            <h3>Supporting Landing Page</h3>
-            <p>
-              Built campaign landing pages to funnel Rahasia Gadis’s massive social media audience
-              into the main platform, then circled back to refine the core site.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Slide 5: Confession Room */}
-      <section className="pw-slide pw-rg-media">
-        <img
-          src="/assets/cases/rahasia/confession.jpg"
-          alt="Rahasia Gadis Confession Room interface"
-          loading="lazy"
-          decoding="async"
-        />
-      </section>
-
-      {/* Slide 6: The Girl Fest */}
+      {/* Image 1: GirlFest Schedule Landing Page */}
       <section className="pw-slide pw-rg-media">
         <img
           src="/assets/cases/rahasia/tgf.jpg"
-          alt="The Girl Fest event showcase page"
+          alt="Rahasia Gadis GirlFest schedule landing page on MacBook"
           loading="lazy"
           decoding="async"
         />
       </section>
 
-      {/* Slide 7: Reflection & CTA */}
+      {/* Project Scope */}
+      <section className="pw-slide pw-rg-section" aria-label="Project Scope">
+        <h2 className="pw-rg-heading">Project Scope</h2>
+        <p className="pw-rg-copy">
+          This project had two main phases. We started with the website, then moved on to the
+          landing page, and eventually returned to the website. The landing page was created purely
+          as a support to help drive an audience to the website.
+        </p>
+      </section>
+
+      {/* A platform for private sharing */}
+      <section className="pw-slide pw-rg-section pw-rg-section--tint" aria-label="A platform for private sharing">
+        <h2 className="pw-rg-heading">A platform for private sharing</h2>
+        <figure className="pw-rg-figure">
+          <img
+            src="/assets/cases/rahasia/confession.jpg"
+            alt="Rahasia Gadis Confession Room mobile interface"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <p className="pw-rg-copy">
+          The website was designed as a platform for private sharing. While it can be used by all
+          genders, the primary target audience was women aged 18 to 32, including students and
+          professionals.
+        </p>
+      </section>
+
+      {/* My role */}
+      <section className="pw-slide pw-rg-section" aria-label="My role">
+        <h2 className="pw-rg-heading">My role</h2>
+        <p className="pw-rg-copy">
+          For this project, I work as a UI designer, focusing heavily on the visual aspects of the
+          website. I also created the sitemap and wireframes for each page. But as the project
+          progressed, there were many adjustments, especially in the sitemap. I decided not to
+          include those details here to keep things clear and focused.
+        </p>
+      </section>
+
+      {/* Image 3: Mobile Events */}
+      <section className="pw-slide pw-rg-media">
+        <img
+          src="/assets/cases/rahasia/events.jpg"
+          alt="Rahasia Gadis community events mobile page"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      {/* Closing Reflection & CTA */}
       <section className="pw-slide pw-rg-outro">
         <p>
-          Designing outside my own daily perspective taught me the value of observation and
-          flexibility. Good UI isn’t about projecting personal style, it’s about making the audience
-          feel understood.
+          The Rahasia Gadis project was a journey of understanding and adapting. From designing for
+          a specific audience to balancing the website and landing page, it taught me the importance
+          of observation and flexibility. While there were challenges, especially with iteration and
+          adjustments, this project reinforced how design can shape experiences and connect with
+          people on a personal level.
         </p>
         <a
           href="https://rahasiagadis.com/about-us"

@@ -621,12 +621,28 @@
    Rahasia Gadis Slides
    ========================================================================== */
 
-.pw-rg-intro {
-  background: #fdf4f6;
-  padding: clamp(28px, 4.5vw, 52px) clamp(20px, 6vw, 72px);
+.pw-deck--rahasia {
+  padding: 24px;
+  background: #ffffff;
+  gap: 20px;
+}
+
+.pw-deck--rahasia .pw-slide--img img,
+.pw-deck--rahasia .pw-rg-media img {
+  border-radius: 12px;
+}
+
+.pw-rg-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 48px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.pw-rg-section--tint {
+  background: #fdf4f6;
 }
 
 .pw-rg-meta {
@@ -644,10 +660,10 @@
   padding: 4px 10px;
 }
 
-.pw-rg-title {
-  margin: 4px 0 0;
+.pw-rg-heading {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 32px);
+  font-size: clamp(20px, 2.8vw, 28px);
   font-weight: 500;
   line-height: 1.25;
   color: #1b1c20;
@@ -657,8 +673,19 @@
   margin: 0;
   max-inline-size: 680px;
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: #3f363a;
+}
+
+.pw-rg-figure {
+  margin: 6px 0;
+}
+
+.pw-rg-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 12px;
 }
 
 .pw-rg-media img {
@@ -667,54 +694,10 @@
   block-size: auto;
 }
 
-.pw-rg-scope {
-  background: #ffffff;
-  padding: clamp(24px, 4vw, 44px) clamp(20px, 6vw, 72px);
-}
-
-.pw-rg-scope-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.pw-rg-scope-card {
-  background: #fdf8f9;
-  border: 1px solid #ebd4da;
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.pw-rg-phase {
-  font-family: var(--font-geist);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #c24b6b;
-}
-
-.pw-rg-scope-card h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 500;
-  color: #1b1c20;
-}
-
-.pw-rg-scope-card p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #4b4346;
-}
-
 .pw-rg-outro {
   background: #fdf4f6;
-  padding: clamp(28px, 4.5vw, 48px) clamp(20px, 6vw, 72px);
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 48px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
