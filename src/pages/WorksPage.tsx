@@ -11,19 +11,19 @@ const WORKFLOW_STEPS = [
     number: '1.',
     title: 'Analyze & Research',
     description:
-      'Understand the brief, define the core problem, and conduct observational research or user interviews',
+      'First, I try to understand the core problem by reading the available documentation and conducting research to validate it.',
   },
   {
     number: '2.',
-    title: 'Explore & Iterate',
+    title: 'Design & Iterate',
     description:
-      'where I rely on rapid prototyping, experimentation, and continuous refinement',
+      'Then I do some visual exploration—mainly using Pinterest for references—before moving into Figma or straight into vibe coding. This phase usually involves a lot of back-and-forth iteration.',
   },
   {
     number: '3.',
     title: 'Ship & Validate',
     description:
-      'lastly I bring designs to life in real builds and iterate from live user feedback.',
+      'In the final stage, I test the latest concept with users and hand it off to developers—though lately, I’ve just been vibe-coding it myself.',
   },
 ];
 
