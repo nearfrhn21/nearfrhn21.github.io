@@ -175,30 +175,12 @@ function ApdfShowcase() {
         <span className="pw-apdf-arrow" aria-hidden="true">→</span>
         <div className="pw-apdf-final-col">
           <img
-            src="/assets/windows/apdf/icon-default.png"
-            alt="Final aPDF app icon"
-            className="pw-apdf-final-icon"
+            src="/assets/windows/apdf/anatomy-diagram.png"
+            alt="Final aPDF icon anatomy diagram explaining a Silhouette, Ruler, Document, and PDF label"
+            className="pw-apdf-anatomy-img"
             loading="lazy"
             decoding="async"
           />
-          <div className="pw-apdf-notes">
-            <div>
-              <strong>“a” Silhouette</strong>
-              <p>Subtle blend-in silhouette focused on user experience without overusing branding.</p>
-            </div>
-            <div>
-              <strong>Ruler</strong>
-              <p>Indicates multiple precision tools to manipulate PDF files.</p>
-            </div>
-            <div>
-              <strong>Document</strong>
-              <p>Indicates PDF value (Portable “Document” Format).</p>
-            </div>
-            <div>
-              <strong>PDF label</strong>
-              <p>Adaptable label so the icon system scales to any document format.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -218,78 +200,43 @@ function ApdfShowcase() {
         </div>
       </section>
 
-      {/* Slide 6: 4 Phone Context Mockups (iOS Light/Dark & Android Light/Dark) */}
-      <section className="pw-slide pw-apdf-devices" aria-label="iOS and Android home screen mockups">
+      {/* Slide 6: 4 Real Phone Mockups (iOS & Android) */}
+      <section className="pw-slide pw-apdf-devices" aria-label="iOS and Android device mockups">
         <div className="pw-apdf-devices-grid">
           {[
-            { platform: 'iOS · Light', theme: 'light', icon: '/assets/windows/apdf/icon-default.png' },
-            { platform: 'iOS · Dark', theme: 'dark', icon: '/assets/windows/apdf/icon-dark.png' },
-            { platform: 'Android · Light', theme: 'light', icon: '/assets/windows/apdf/icon-tinted-light.png' },
-            { platform: 'Android · Dark', theme: 'dark', icon: '/assets/windows/apdf/icon-clear-dark.png' },
-          ].map((d) => (
-            <div key={d.platform} className={`pw-phone pw-phone--${d.theme}`}>
-              <div className="pw-phone-notch" aria-hidden="true" />
-              <div className="pw-phone-grid">
-                <span className="pw-phone-dot" />
-                <span className="pw-phone-dot" />
-                <span className="pw-phone-dot" />
-                <span className="pw-phone-dot" />
-                <span className="pw-phone-dot" />
-                <div className="pw-phone-app">
-                  <img src={d.icon} alt={`aPDF on ${d.platform}`} loading="lazy" decoding="async" />
-                  <span>aPDF</span>
-                </div>
-                <span className="pw-phone-dot" />
-                <span className="pw-phone-dot" />
-              </div>
-              <span className="pw-phone-caption">{d.platform}</span>
-            </div>
+            { src: '/assets/windows/apdf/phone-ios-home.png', alt: 'aPDF icon on iOS Home Screen' },
+            { src: '/assets/windows/apdf/phone-ios-store.png', alt: 'aPDF listing on iOS App Store' },
+            { src: '/assets/windows/apdf/phone-android-home.png', alt: 'aPDF icon on Android Home Screen' },
+            { src: '/assets/windows/apdf/phone-android-store.png', alt: 'aPDF listing on Google Play Store' },
+          ].map((phone) => (
+            <figure key={phone.src} className="pw-phone-mockup">
+              <img
+                src={phone.src}
+                alt={phone.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           ))}
         </div>
       </section>
 
-      {/* Slide 7: Promo Card + MacBook Desktop */}
+      {/* Slide 7: Promo Card + MacBook Pro Mockup */}
       <section className="pw-slide pw-apdf-desktop" aria-label="aPDF launch poster and macOS preview">
-        <div className="pw-apdf-promo-card">
-          <img
-            src="/assets/windows/apdf/promo-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="pw-apdf-promo-bg"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="pw-apdf-promo-overlay">
-            <p className="pw-apdf-promo-title">New app alert. Ready. Set. Get.</p>
-            <img
-              src="/assets/windows/apdf/icon-default.png"
-              alt="aPDF app icon"
-              className="pw-apdf-promo-icon"
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="pw-apdf-promo-name">aPDF</span>
-            <img
-              src="/assets/windows/apdf/appstore-badge.png"
-              alt="Download on the App Store"
-              className="pw-apdf-promo-badge"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-
-        <div className="pw-apdf-mac-frame">
-          <div className="pw-apdf-mac-screen">
-            <img
-              src="/assets/windows/apdf/mac-home.jpg"
-              alt="aPDF on macOS desktop"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className="pw-apdf-mac-base" aria-hidden="true" />
-        </div>
+        <img
+          src="/assets/windows/apdf/promo-card.png"
+          alt="New app alert. Ready. Set. Get. aPDF on the App Store"
+          className="pw-apdf-promo-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src="/assets/windows/apdf/macbook-mockup.png"
+          alt="aPDF icon inside the macOS desktop dock on MacBook Pro"
+          className="pw-apdf-mac-img"
+          loading="lazy"
+          decoding="async"
+        />
       </section>
     </div>
   );
