@@ -397,7 +397,7 @@ export function WorksPage({
             {...tooltipHandlers('Alterra Bills')}
           >
             <img
-              src="/assets/work-alterra-bills.png"
+              src="/assets/work-alterra-bills.png?v=2"
               alt="Alterra Bills website redesign showcase"
               className="work-card-img"
             />

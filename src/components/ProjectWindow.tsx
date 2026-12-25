@@ -56,7 +56,7 @@ export const PROJECT_WINDOW_META: Record<
     title: 'Alterra Bills - Website Revamp',
     docTitle: 'Alterra Bills Website | Nugi Farhan',
     slug: 'alterra-bills',
-    thumb: '/assets/work-alterra-bills.png',
+    thumb: '/assets/work-alterra-bills.png?v=2',
   },
   baliverse: {
     name: 'Baliverse NFT',
