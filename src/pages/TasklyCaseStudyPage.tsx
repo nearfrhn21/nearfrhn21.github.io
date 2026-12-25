@@ -102,29 +102,12 @@ export function TasklyCaseStudyPage() {
                 can write a single line.
               </strong>
             </p>
+            <p>
+              Taskly started from a simple need: a <strong>zero-friction</strong>, accessible
+              productivity space tucked directly under the MacBook notch that keeps tasks, quick
+              notes, a timer, and a schedule accessible without clutter.
+            </p>
           </div>
-        </div>
-
-        <div className="cs-opportunity-row">
-          <div className="cs-opportunity-callout" aria-hidden="true">
-            <span className="cs-opportunity-pill">
-              <span>Opportunity</span>
-              <img
-                src="/assets/taskly-opportunity-check.svg"
-                alt=""
-                width={16}
-                height={16}
-              />
-            </span>
-            <span className="cs-opportunity-line" />
-            <span className="cs-opportunity-bracket" />
-          </div>
-
-          <p className="cs-opportunity-text">
-            Taskly started from a simple need: a <strong>zero-friction</strong>, accessible
-            productivity space tucked directly under the MacBook notch that keeps tasks, quick
-            notes, a timer, and a schedule accessible without clutter.
-          </p>
         </div>
       </section>
 
