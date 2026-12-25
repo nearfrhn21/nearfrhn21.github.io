@@ -376,26 +376,6 @@
   background: #f1f4f9;
 }
 
-/* Case Study Badge */
-.case-study-badge {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 7px;
-  padding-block: 4px;
-  background: var(--color-badge-bg);
-  color: var(--color-badge-text);
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.4;
-  border-start-start-radius: var(--radius-sm);
-  z-index: 2;
-  white-space: nowrap;
-}
-
 /* Card 2: aPDF */
 .work-card--apdf {
   background: #d9eced;

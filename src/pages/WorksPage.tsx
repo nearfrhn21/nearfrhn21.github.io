@@ -332,18 +332,6 @@ export function WorksPage({
                 </div>
               </div>
             </div>
-            <a
-              href="/works/taskly"
-              className="case-study-badge"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                e.preventDefault();
-                e.stopPropagation();
-                handleOpenProjectWindow('taskly');
-              }}
-            >
-              Case Study
-            </a>
           </article>
 
           {/* Card 2: aPDF Icon */}
@@ -413,18 +401,6 @@ export function WorksPage({
               alt="Alterra Bills website redesign showcase"
               className="work-card-img"
             />
-            <a
-              href="/works/alterra-bills"
-              className="case-study-badge"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                e.preventDefault();
-                e.stopPropagation();
-                handleOpenProjectWindow('alterra-bills');
-              }}
-            >
-              Case Study
-            </a>
           </article>
 
           {/* Card 5: Baliverse */}
@@ -471,18 +447,6 @@ export function WorksPage({
               className="work-card-img"
               loading="lazy"
             />
-            <a
-              href="/works/tren"
-              className="case-study-badge"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                e.preventDefault();
-                e.stopPropagation();
-                handleOpenProjectWindow('tren');
-              }}
-            >
-              Case Study
-            </a>
           </article>
 
           {/* Card 7: Sepulsa / Telkomsel Mobile App */}
@@ -506,18 +470,6 @@ export function WorksPage({
               className="work-card-img"
               loading="lazy"
             />
-            <a
-              href="/works/telkomsel-omnichannel"
-              className="case-study-badge"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                e.preventDefault();
-                e.stopPropagation();
-                handleOpenProjectWindow('telkomsel');
-              }}
-            >
-              Case Study
-            </a>
           </article>
         </section>
       </div>
