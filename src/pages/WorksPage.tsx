@@ -17,7 +17,7 @@ const WORKFLOW_STEPS = [
     number: '2.',
     title: 'Design & Iterate',
     description:
-      'Then I do some visual exploration (mainly using Pinterest for references) before moving into Figma or straight into vibe coding. This phase usually involves a lot of back-and-forth iteration.',
+      'Then I do some visual exploration before moving into Figma or straight into vibe coding. This phase usually involves a lot of back-and-forth iteration.',
   },
   {
     number: '3.',
