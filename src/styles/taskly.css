@@ -55,16 +55,24 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  max-inline-size: 460px;
+  max-inline-size: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cs-meta-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .cs-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   padding-inline: 12px;
   padding-block: 6px;
   border: 1px solid var(--color-border);
@@ -73,6 +81,8 @@
   font-weight: 400;
   line-height: 1.4;
   color: var(--color-text);
+  white-space: nowrap;
+}
   white-space: nowrap;
 }
 

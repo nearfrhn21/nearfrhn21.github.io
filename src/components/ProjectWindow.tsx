@@ -438,12 +438,12 @@ function RahasiaGadisShowcase() {
 
       {/* Slide 2: Intro */}
       <section className="pw-slide pw-rg-section pw-rg-section--tint" aria-label="Rahasia Gadis overview">
-        <div className="pw-rg-meta">
-          <span>UI Designer</span>
-          <span>2022</span>
-          <span>1 Year</span>
-          <span>United Creative</span>
-        </div>
+        <ul className="cs-meta-pills" aria-label="Project metadata">
+          <li className="cs-pill">UI Designer</li>
+          <li className="cs-pill">2022</li>
+          <li className="cs-pill">1 Year</li>
+          <li className="cs-pill">United Creative</li>
+        </ul>
         <p className="pw-rg-copy">
           When I first heard “Rahasia Gadis,” I thought, “Great, now I’m designing secrets.” Turns
           out, it’s not about secrets at all, it’s about creating a space that feels personal,
