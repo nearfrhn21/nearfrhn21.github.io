@@ -516,8 +516,8 @@ export function TrenCaseStudy() {
         </div>
 
         <div className="cs-wide">
-          <div className="cs-media-grid">
-            <figure className="cs-media-card">
+          <div className="cs-media-grid cs-media-grid--tren">
+            <figure className="cs-media-card tren-card--home">
               <img src="/assets/cases/tren/home.png" alt="Tren Home screen" loading="lazy" decoding="async" />
               <div className="cs-media-card-body">
                 <h3>Home</h3>
@@ -525,23 +525,7 @@ export function TrenCaseStudy() {
               </div>
             </figure>
 
-            <figure className="cs-media-card">
-              <img src="/assets/cases/tren/market.png" alt="Tren Market screen" loading="lazy" decoding="async" />
-              <div className="cs-media-card-body">
-                <h3>Market</h3>
-                <p>Live index overview with quick filters for global markets, top movers, crypto, currency, and thematic stocks.</p>
-              </div>
-            </figure>
-
-            <figure className="cs-media-card">
-              <img src="/assets/cases/tren/portfolio.png" alt="Tren Portfolio screen" loading="lazy" decoding="async" />
-              <div className="cs-media-card-body">
-                <h3>Portfolio</h3>
-                <p>Clear holdings breakdown paired with historical trading activity at a glance.</p>
-              </div>
-            </figure>
-
-            <figure className="cs-media-card">
+            <figure className="cs-media-card tren-card--emiten">
               <img src="/assets/cases/tren/emiten.png" alt="Tren Emiten financial page" loading="lazy" decoding="async" />
               <div className="cs-media-card-body">
                 <h3>Emiten’s Page</h3>
@@ -549,7 +533,23 @@ export function TrenCaseStudy() {
               </div>
             </figure>
 
-            <figure className="cs-media-card">
+            <figure className="cs-media-card tren-card--market">
+              <img src="/assets/cases/tren/market.png" alt="Tren Market screen" loading="lazy" decoding="async" />
+              <div className="cs-media-card-body">
+                <h3>Market</h3>
+                <p>Live index overview with quick filters for global markets, top movers, crypto, currency, and thematic stocks.</p>
+              </div>
+            </figure>
+
+            <figure className="cs-media-card tren-card--portfolio">
+              <img src="/assets/cases/tren/portfolio.png" alt="Tren Portfolio screen" loading="lazy" decoding="async" />
+              <div className="cs-media-card-body">
+                <h3>Portfolio</h3>
+                <p>Clear holdings breakdown paired with historical trading activity at a glance.</p>
+              </div>
+            </figure>
+
+            <figure className="cs-media-card tren-card--community">
               <img src="/assets/cases/tren/community.png" alt="Tren Community screen" loading="lazy" decoding="async" />
               <div className="cs-media-card-body">
                 <h3>Community</h3>
@@ -557,7 +557,7 @@ export function TrenCaseStudy() {
               </div>
             </figure>
 
-            <figure className="cs-media-card">
+            <figure className="cs-media-card tren-card--settings">
               <img src="/assets/cases/tren/settings.png" alt="Tren Settings screen" loading="lazy" decoding="async" />
               <div className="cs-media-card-body">
                 <h3>Settings</h3>

@@ -265,8 +265,40 @@
 .cs-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 20px;
   margin-block-start: 28px;
+}
+
+/* Tren bespoke masonry placement: Home + Market + Portfolio stacked alongside tall Emiten's Page */
+.cs-media-grid--tren .tren-card--home {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cs-media-grid--tren .tren-card--market {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.cs-media-grid--tren .tren-card--portfolio {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.cs-media-grid--tren .tren-card--emiten {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.cs-media-grid--tren .tren-card--community {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.cs-media-grid--tren .tren-card--settings {
+  grid-column: 2;
+  grid-row: 4;
 }
 
 .cs-media-card {
@@ -347,6 +379,11 @@
   .cs-media-grid,
   .cs-abills-final-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cs-media-grid--tren .cs-media-card {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
