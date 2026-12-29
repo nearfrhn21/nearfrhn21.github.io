@@ -738,68 +738,36 @@
 }
 
 .pw-case-hero {
-  position: relative;
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .pw-case-hero img {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
+  block-size: auto;
 }
 
 .pw-case-hero--taskly {
   background: linear-gradient(180deg, #4b79ff 0%, #5685ff 100%);
-  align-items: flex-start;
-}
-
-.pw-case-hero--taskly img {
-  inline-size: 100%;
-  block-size: auto;
-  object-fit: contain;
-  object-position: center top;
-}
-
-.pw-case-hero--rahasia {
-  background: #f5f2ef;
-}
-
-.pw-case-hero--rahasia img {
-  object-fit: cover;
-  object-position: center 48%;
 }
 
 .pw-case-hero--alterra {
   background: #f2f4f8;
+  max-block-size: 420px;
 }
 
 .pw-case-hero--alterra img {
+  max-block-size: 420px;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 42%;
 }
 
 .pw-case-hero--tren {
   background: #0d0e11;
 }
 
-.pw-case-hero--tren img {
-  object-fit: contain;
-  object-position: center;
-}
-
 .pw-case-hero--telkomsel {
   background: #f5f5f3;
-}
-
-.pw-case-hero--telkomsel img {
-  object-fit: cover;
-  object-position: center;
 }
 
 .pw-case-study .taskly-page {
