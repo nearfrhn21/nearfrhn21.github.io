@@ -83,8 +83,6 @@
   color: var(--color-text);
   white-space: nowrap;
 }
-  white-space: nowrap;
-}
 
 .cs-pill--icon {
   gap: 8px;
