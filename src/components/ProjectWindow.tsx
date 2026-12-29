@@ -682,7 +682,7 @@ export function ProjectWindow({
           )}
           {projectId === 'baliverse' && <BaliverseShowcase />}
           {projectId === 'tren' && (
-            <div className="pw-case-study">
+            <div className="pw-case-study pw-case-study--no-hero">
               <TrenCaseStudy />
             </div>
           )}

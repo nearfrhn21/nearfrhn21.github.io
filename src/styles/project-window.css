@@ -771,6 +771,10 @@
   padding-block-end: 72px;
 }
 
+.pw-case-study--no-hero .taskly-page {
+  padding-block-start: clamp(48px, 11cqi, 114px);
+}
+
 .pw-case-study .cs-narrow,
 .pw-case-study .cs-wide,
 .pw-case-study .cs-opportunity-row,
