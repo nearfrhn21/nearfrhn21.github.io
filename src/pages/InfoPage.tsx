@@ -39,7 +39,7 @@ export function InfoPage() {
 
         <div className="info-actions" aria-label="Social links and resume">
           <a
-            href="https://drive.google.com/file/d/1FKu-coDmK7J7pn4Bc04SNRDKRIEFVw1s/view?usp=sharing"
+            href="https://drive.google.com/file/d/1VMLH-QqKR-1RVMt6wk0m4X2eQ62GyGIo/view?usp=drive_link"
             target="_blank"
             rel="noopener noreferrer"
             className="info-resume-btn"
