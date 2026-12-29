@@ -618,99 +618,50 @@
 }
 
 /* ==========================================================================
-   Rahasia Gadis Slides
+   Rahasia Gadis Slides (Taskly Case Study Design System)
    ========================================================================== */
 
 .pw-deck--rahasia {
   padding: 24px;
-  background: #ffffff;
-  gap: 20px;
+  background: var(--color-bg);
+  gap: 24px;
 }
 
-.pw-deck--rahasia .pw-slide--img img,
-.pw-deck--rahasia .pw-rg-media img {
-  border-radius: 12px;
-}
-
-.pw-rg-section {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 48px);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.pw-rg-section--tint {
-  background: #fdf4f6;
-}
-
-.pw-rg-heading {
+.pw-rg-media {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.8vw, 28px);
-  font-weight: 500;
-  line-height: 1.25;
-  color: #1b1c20;
 }
 
-.pw-rg-copy {
-  margin: 0;
-  max-inline-size: 680px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #3f363a;
-}
-
-.pw-rg-figure {
-  margin: 6px 0;
-}
-
+.pw-rg-media img,
 .pw-rg-figure img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
-.pw-rg-media img {
-  display: block;
+.pw-rg-section {
+  max-inline-size: 787px;
   inline-size: 100%;
-  block-size: auto;
-}
-
-.pw-rg-outro {
-  background: #fdf4f6;
-  border-radius: 12px;
-  padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 48px);
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 24px) clamp(8px, 2vw, 24px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
 }
 
-.pw-rg-outro p {
-  margin: 0;
-  max-inline-size: 660px;
-  font-size: 15px;
-  line-height: 1.55;
-  color: #3f363a;
+.pw-rg-figure {
+  margin: 4px 0;
+  inline-size: 100%;
 }
 
-.pw-rg-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 16px;
-  border-radius: 8px;
-  background: #1b1c20;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
-  transition: opacity 140ms ease;
+.pw-rg-outro {
+  padding-block-end: 36px;
 }
 
-.pw-rg-link:hover {
-  opacity: 0.88;
+.pw-rg-outro .cs-external-cta {
+  margin-block-start: 8px;
 }
 
 /* ==========================================================================
