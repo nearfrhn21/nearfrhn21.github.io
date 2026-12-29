@@ -426,16 +426,17 @@ function BaliverseShowcase() {
 
 function RahasiaGadisShowcase() {
   return (
-    <div className="pw-deck pw-deck--rahasia">
-      {/* Slide 1: Hero */}
-      <section className="pw-slide pw-slide--img">
+    <div className="pw-deck pw-deck--rahasia-wrap">
+      {/* Slide 1: Unified 16:9 Hero */}
+      <div className="pw-case-hero pw-case-hero--rahasia">
         <img
           src="/assets/cases/rahasia/hero.jpg"
           alt="Rahasia Gadis community web platform on MacBook"
           decoding="async"
         />
-      </section>
+      </div>
 
+      <div className="pw-deck pw-deck--rahasia">
       {/* Slide 2: Intro */}
       <section className="pw-slide pw-rg-section pw-rg-section--tint" aria-label="Rahasia Gadis overview">
         <div className="pw-rg-meta">
@@ -536,6 +537,7 @@ function RahasiaGadisShowcase() {
           Visit rahasiagadis.com ↗
         </a>
       </section>
+      </div>
     </div>
   );
 }
