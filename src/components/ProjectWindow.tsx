@@ -683,13 +683,6 @@ export function ProjectWindow({
           {projectId === 'baliverse' && <BaliverseShowcase />}
           {projectId === 'tren' && (
             <div className="pw-case-study">
-              <div className="pw-case-hero pw-case-hero--tren">
-                <img
-                  src="/assets/cases/tren/hero-figma.jpg"
-                  alt="Tren stock trading mobile app showcase"
-                  decoding="async"
-                />
-              </div>
               <TrenCaseStudy />
             </div>
           )}
